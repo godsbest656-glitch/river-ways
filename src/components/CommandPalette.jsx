@@ -141,7 +141,7 @@ export default function CommandPalette({ items = DEFAULT_ITEMS, onStartProject, 
 
   let lastGroup = '';
   return <>
-    <button type="button" className="rw-palette-trigger" onClick={show} aria-label="Open River Ways command palette" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
+    <button type="button" className="rw-palette-trigger" onClick={show} aria-label="Explore River Ways — open command palette" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
       <span aria-hidden="true">⌕</span>{triggerLabel}<kbd>⌘ / Ctrl K</kbd>
     </button>
     {open && <div className="rw-palette-scrim" onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
