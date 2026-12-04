@@ -4,6 +4,8 @@
   --rw-deep: var(--deep, #06243a);
   --rw-paper: var(--paper, #f5fbfd);
   --rw-ink: var(--ink, #102b3c);
+  --rw-muted: var(--muted, #587181);
+  --rw-serif: var(--serif, Georgia, serif);
   --rw-line: color-mix(in srgb, var(--rw-accent) 28%, transparent);
 }
 .rw-palette-trigger {
