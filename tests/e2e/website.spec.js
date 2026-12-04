@@ -55,6 +55,14 @@ test("Digital Growth Roadmap exposes six keyboard-selectable gates", async ({ pa
   await expect(roadmap.locator('[data-roadmap-index="4"]')).toHaveAttribute("aria-current", "step");
 });
 
+test("Digital Growth Roadmap presents a static final state with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator("#roadmap .rw-roadmap-current-copy")).toContainText("Release");
+  await expect(page.locator("#roadmap .rw-roadmap-step")).toHaveCount(6);
+  await expect(page.locator("#deos")).toHaveCount(0);
+});
+
 test("Demand Intelligence workflow controls update the selected step", async ({ page }) => {
   await page.goto("/");
   const learn = page.locator(".step-tabs").getByRole("button", { name: /Learn/i });
