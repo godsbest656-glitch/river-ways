@@ -4,7 +4,7 @@ import path from "node:path";
 const SENSITIVE_ACTIONS = new Set(["external_write", "destructive", "production_deploy", "secret_access"]);
 const ACTIONS = new Set(["read", "write", ...SENSITIVE_ACTIONS]);
 
-function digest(value) {
+const consumedApprovals = new Set();\n\nfunction digest(value) {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex");
 }
 
@@ -50,10 +50,10 @@ export function issueApproval({ action, target, payload, approver, expiresAt = D
 }
 
 export function consumeApproval(receipt, { action, target, payload, now = Date.now() }) {
-  if (!receipt || receipt.consumed) return { valid: false, reason: "Approval is missing or already consumed" };
+  if (!receipt || receipt.consumed || consumedApprovals.has(receipt.id)) return { valid: false, reason: "Approval is missing or already consumed" };
   if (now > receipt.expiresAt) return { valid: false, reason: "Approval has expired" };
   if (receipt.action !== action || receipt.target !== target || receipt.requestHash !== digest({ action, target, payload })) {
     return { valid: false, reason: "Approval does not match this exact operation" };
   }
-  return { valid: true, receipt: Object.freeze({ ...receipt, consumed: true }) };
+  consumedApprovals.add(receipt.id);\n  return { valid: true, receipt: Object.freeze({ ...receipt, consumed: true }) };
 }
