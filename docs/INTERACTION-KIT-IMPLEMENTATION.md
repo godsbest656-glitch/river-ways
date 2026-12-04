@@ -6,7 +6,7 @@ This branch implements original River Ways interactions based on the December 4 
 
 ## Phase 1
 
-- **Folio:** project brief form with inline validation, one-tap email correction, service chips, timeline and budget controls, character ring, request-bound magnetic submit state, status toasts and a keyboard-accessible command palette.
+- **Folio:** project brief form with inline validation, the existing contact API honeypot, one-tap email correction, service chips, timeline and budget controls, character ring, request-bound magnetic submit state, status toasts and a keyboard-accessible command palette.
 - **Monsoon:** desktop frosted pill navigation rebuilt with the existing River Ways tokens; existing hero eyebrow, hero entrance and capability strip are retained. No kit film is shipped.
 - **Sato:** Work index converted to an accessible project list with service and year columns, cursor-follow preview on fine pointers, keyboard focus preview, reduced-motion fallback and progressive same-origin image transition into each project route.
 - Existing project records and the /api/contact endpoint remain the source of truth. Attribution fields and the existing storage/notification path are preserved.
