@@ -55,6 +55,7 @@
 .rw-field [aria-invalid=true] {border-color:#b84d3d;box-shadow:0 0 0 3px rgba(184,77,61,.12)}
 .rw-field textarea {resize:vertical;min-height:105px}
 .rw-field-error,.rw-form-status.is-error {color:#a33d32;font:11px/1.5 Inter,sans-serif}
+.rw-form-validation {margin:0;padding:10px 12px;border-radius:5px;background:#f9e8e4;color:#a33d32;font:11px/1.5 Inter,sans-serif}
 .rw-fix-chip {justify-self:start;padding:6px 9px;border:1px solid rgba(155,120,59,.4);border-radius:999px;background:transparent;color:#765b2d;font:600 10px Inter,sans-serif;cursor:pointer}
 .rw-choice-field {min-width:0;margin:0;padding:0;border:0;display:grid;gap:10px}
 .rw-choice-field legend {margin-bottom:10px;color:#313b46;font:600 11px Inter,sans-serif}
