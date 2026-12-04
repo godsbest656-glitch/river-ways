@@ -89,6 +89,10 @@ if (workIndex) {
 
   const hidePreview = (card) => {
     if (card && activeCard !== card) return;
+    if (card && !card.hidden && card.contains(document.activeElement)) {
+      showPreview(card, null, true);
+      return;
+    }
     activeCard = null;
     cards.forEach((item) => item.classList.remove("is-active"));
     workIndex.classList.remove("has-active");
