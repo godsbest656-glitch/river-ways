@@ -141,20 +141,20 @@ export default function CommandPalette({ items = DEFAULT_ITEMS, onStartProject, 
 
   let lastGroup = '';
   return <>
-    <button type="button" className="rw-palette-trigger" onClick={show} aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
+    <button type="button" className="rw-palette-trigger" onClick={show} aria-label="Open River Ways command palette" aria-haspopup="dialog" aria-keyshortcuts="Control+K Meta+K">
       <span aria-hidden="true">⌕</span>{triggerLabel}<kbd>⌘ / Ctrl K</kbd>
     </button>
     {open && <div className="rw-palette-scrim" onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
       <section className="rw-palette" role="dialog" aria-modal="true" aria-label="River Ways navigation" ref={panelRef}>
         <label className="rw-palette-search"><span aria-hidden="true">⌕</span><input ref={inputRef} value={query} onChange={(event) => setQuery(event.target.value)} onKeyDown={onInputKeyDown} placeholder="Search pages, services and actions…" aria-label="Search River Ways" /></label>
-        <div className="rw-palette-results" role="listbox" aria-label="Destinations">
+        <div className="rw-palette-results">
           {matches.map(({ item }, index) => {
             const groupName = query.trim() ? 'Best matches' : item.group;
             const heading = groupName && groupName !== lastGroup;
             lastGroup = groupName || lastGroup;
             return <React.Fragment key={item.label}>
               {heading && <div className="rw-palette-group">{groupName}</div>}
-              <button ref={(node) => { rowsRef.current[index] = node; }} type="button" role="option" aria-selected={active === index} className={active === index ? 'rw-palette-row is-active' : 'rw-palette-row'} onMouseEnter={() => setActive(index)} onClick={() => run(item)}>
+              <button ref={(node) => { rowsRef.current[index] = node; }} type="button" className={active === index ? 'rw-palette-row is-active' : 'rw-palette-row'} onMouseEnter={() => setActive(index)} onClick={() => run(item)}>
                 <span className="rw-palette-row-icon" aria-hidden="true">{item.action === 'project' ? '✳' : '↗'}</span>
                 <span>{highlightLabel(item.label, query)}{item.hint && <small>{item.hint}</small>}</span>
                 {item.action === 'project' && <kbd>↵</kbd>}
