@@ -32,7 +32,7 @@ test("command palette opens by keyboard and prefills the project brief", async (
   await page.getByRole("textbox", { name: "Search River Ways" }).fill("project");
   await expect(page.locator(".rw-palette-results")).toContainText("Add this to project brief");
   const handoff = page.locator("[data-palette-handoff=\"true\"]");
-  await expect(handoff).toHaveAttribute("aria-label", "Add this to project brief");
+  await expect(handoff).toHaveAttribute("aria-label", "Add this to project brief, Prefill your enquiry with this search");
   await handoff.click();
   await expect(page.locator(".rw-project-form textarea")).toHaveValue("project");
   await expect(page.locator(".rw-project-form input[autocomplete=\"name\"]")).toBeFocused();
