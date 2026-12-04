@@ -551,3 +551,17 @@ button, select { font: inherit; }
   .rw-work-row,.rw-work-name,.rw-work-arrow,.rw-work-preview { transition:none !important; }
   .rw-work-preview { clip-path:inset(0 round 4px); }
 }
+
+
+/* Progressive same-origin morph from the Work preview into its case-study cover. */
+@view-transition { navigation: auto; }
+.rw-project-detail-media img { view-transition-name: rw-project-cover; }
+::view-transition-old(rw-project-cover),
+::view-transition-new(rw-project-cover) {
+  animation-duration: 1s;
+  animation-timing-function: ease-in-out;
+}
+@media(prefers-reduced-motion:reduce) {
+  ::view-transition-old(rw-project-cover),
+  ::view-transition-new(rw-project-cover) { animation-duration: .01ms; }
+}
