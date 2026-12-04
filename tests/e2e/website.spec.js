@@ -131,7 +131,8 @@ test("all public content routes return their own documents", async ({ page }) =>
   }
 });
 
-test("Work index uses the accessible floating-preview list on desktop", async ({ page }) => {
+test("Work index uses the accessible floating-preview list on desktop", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === "chromium-mobile", "Hover preview requires a fine pointer");
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto("/work/");
   await expect(page.locator(".rw-work-columns")).toBeVisible();
