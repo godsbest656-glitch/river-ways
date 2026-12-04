@@ -30,7 +30,10 @@ test("command palette opens by keyboard and prefills the project brief", async (
   const dialog = page.getByRole("dialog", { name: "River Ways navigation" });
   await expect(dialog).toBeVisible();
   await page.getByRole("textbox", { name: "Search River Ways" }).fill("project");
-  await page.getByRole("button", { name: /Add this to project brief/i }).click();
+  await expect(page.locator(".rw-palette-results")).toContainText("Add this to project brief");
+  const handoff = page.locator("[data-palette-handoff=\"true\"]");
+  await expect(handoff).toHaveAttribute("aria-label", "Add this to project brief");
+  await handoff.click();
   await expect(page.locator(".rw-project-form textarea")).toHaveValue("project");
   await expect(page.locator(".rw-project-form input[autocomplete=\"name\"]")).toBeFocused();
 });
