@@ -35,6 +35,25 @@ export default function ProjectBriefForm({ onSubmit, initialMessage = '', onSucc
   const set = (key, value) => setValues((current) => ({ ...current, [key]: value }));
   const toggleService = (service) => setServices((current) => current.includes(service) ? current.filter((item) => item !== service) : [...current, service]);
 
+  const handleMagnet = (event) => {
+    if (event.pointerType !== 'mouse' || status === 'submitting' || status === 'success' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const dx = event.clientX - (rect.left + rect.width / 2);
+    const dy = event.clientY - (rect.top + rect.height / 2);
+    if (Math.hypot(dx, dy) > 90) {
+      event.currentTarget.style.setProperty('--magnet-x', '0px');
+      event.currentTarget.style.setProperty('--magnet-y', '0px');
+      return;
+    }
+    event.currentTarget.style.setProperty('--magnet-x', (dx * 0.18) + 'px');
+    event.currentTarget.style.setProperty('--magnet-y', (dy * 0.18) + 'px');
+  };
+  const resetMagnet = (event) => {
+    event.currentTarget.style.setProperty('--magnet-x', '0px');
+    event.currentTarget.style.setProperty('--magnet-y', '0px');
+    event.currentTarget.style.setProperty('--press-scale', '1');
+  };
+
   const submit = async (event) => {
     event.preventDefault();
     if (status === 'submitting' || status === 'success') return;
@@ -76,10 +95,23 @@ export default function ProjectBriefForm({ onSubmit, initialMessage = '', onSucc
       <fieldset className="rw-choice-field"><legend>When do you want to start?</legend><div className="rw-segment-list">{TIMELINES.map((item) => <button key={item} type="button" className={values.timeline === item ? 'is-selected' : ''} aria-pressed={values.timeline === item} onClick={() => set('timeline', item)}>{item}</button>)}</div></fieldset>
       <fieldset className="rw-choice-field"><legend>Working budget</legend><div className="rw-segment-list rw-budget-list">{BUDGETS.map((item) => <button key={item} type="button" className={values.budget === item ? 'is-selected' : ''} aria-pressed={values.budget === item} onClick={() => set('budget', item)}>{item}</button>)}</div></fieldset>
     </div>
-    <label className="rw-field"><span>Tell us about the project</span><textarea rows={4} maxLength={600} value={values.message} onChange={(event) => set('message', event.target.value)} aria-invalid={Boolean(errors.message)} /><small className="rw-character-count">{values.message.length}/600</small>{errors.message && <small className="rw-field-error">{errors.message}</small>}</label>
+    <label className="rw-field"><span>Tell us about the project</span><textarea rows={4} maxLength={600} value={values.message} onChange={(event) => set('message', event.target.value)} aria-invalid={Boolean(errors.message)} /><small className={values.message.length >= 540 ? "rw-character-count is-near-limit" : "rw-character-count"} style={{ "--rw-progress": ((values.message.length / 600) * 100) + "%" }}><span>{values.message.length}/600</span></small>{errors.message && <small className="rw-field-error">{errors.message}</small>}</label>
     {submitError && <p className="rw-form-status is-error" role="alert">{submitError}</p>}
     {status === 'success' && <p className="rw-form-status is-success" role="status">{successMessage}</p>}
-    <button className="rw-submit-button" type="submit" disabled={status === 'submitting' || status === 'success'}><span>{status === 'submitting' ? 'Sending…' : status === 'success' ? 'Enquiry received' : 'Send project enquiry'}</span><span aria-hidden="true">↗</span></button>
+    <button
+      className={status === 'submitting' ? 'rw-submit-button is-loading' : status === 'success' ? 'rw-submit-button is-success' : 'rw-submit-button'}
+      type="submit"
+      aria-label={status === 'submitting' ? 'Sending your enquiry' : status === 'success' ? 'Enquiry received' : 'Send project enquiry'}
+      disabled={status === 'submitting' || status === 'success'}
+      onPointerMove={handleMagnet}
+      onPointerLeave={resetMagnet}
+      onPointerDown={(event) => event.currentTarget.style.setProperty('--press-scale', '0.96')}
+      onPointerUp={resetMagnet}
+    >
+      {status === 'submitting'
+        ? <span className="rw-submit-spinner" aria-hidden="true" />
+        : <><span>{status === 'success' ? 'Enquiry received' : 'Send project enquiry'}</span><span aria-hidden="true">{status === 'success' ? '✓' : '↗'}</span></>}
+    </button>
     <p className="rw-form-footnote">Your information is used to respond to this enquiry. Please do not include passwords or payment details. See the <a href="/privacy/">privacy notice</a>.</p>
   </form>;
 }
