@@ -162,14 +162,20 @@ export default function App() {
   const [activeCurrent, setActiveCurrent] = useState(1);
   const [activeStep, setActiveStep] = useState(0);
   const [projectMessage, setProjectMessage] = useState('');
+  const [projectBriefFocusRequest, setProjectBriefFocusRequest] = useState(0);
   const closeMenu = () => setMenuOpen(false);
 
   const startProject = (message = '') => {
     setProjectMessage(message);
+    setProjectBriefFocusRequest((current) => current + 1);
     closeMenu();
     document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-    window.setTimeout(() => document.querySelector('.rw-project-form input[autocomplete="name"]')?.focus(), 450);
   };
+
+  useEffect(() => {
+    if (!projectBriefFocusRequest) return;
+    document.querySelector('.rw-project-form input[autocomplete="name"]')?.focus({ preventScroll: true });
+  }, [projectBriefFocusRequest]);
 
   useEffect(() => {
     const elements = document.querySelectorAll('[data-reveal]');
