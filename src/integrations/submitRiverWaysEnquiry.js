@@ -18,7 +18,7 @@ export async function submitRiverWaysEnquiry(payload, fetchImpl = fetch) {
     company: payload.company || '',
     goal: services.length ? services.join(', ') : 'General enquiry',
     details,
-    website: '',
+    website: payload.website || '',
     source: hasCampaignTags ? 'campaign' : (document.referrer ? 'referral' : 'website'),
     landingPage: params.get('landing_page') || window.location.pathname,
     referrer: document.referrer || '',
