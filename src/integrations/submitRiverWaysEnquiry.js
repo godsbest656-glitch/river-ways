@@ -40,5 +40,5 @@ export async function submitRiverWaysEnquiry(payload, fetchImpl = fetch) {
   if (!response.ok || !result.ok) {
     return { ok: false, message: result.message || result.error || 'We could not send your brief right now. Please try again.' };
   }
-  return { ok: true, message: result.message, reference: result.reference };
+  return { ok: true, saved: result.saved, notification: result.notification, message: result.message, reference: result.reference };
 }
