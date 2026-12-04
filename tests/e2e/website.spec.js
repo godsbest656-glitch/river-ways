@@ -101,6 +101,37 @@ test("all public content routes return their own documents", async ({ page }) =>
   }
 });
 
+test("Work index uses the accessible floating-preview list on desktop", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/work/");
+  await expect(page.locator(".rw-work-columns")).toBeVisible();
+  const firstRow = page.locator("[data-project-card]").first();
+  await expect(firstRow.locator(".rw-work-row-link")).toBeVisible();
+  await firstRow.hover();
+  await expect(page.locator(".rw-work-preview.is-visible")).toBeVisible();
+  await expect(firstRow).toHaveClass(/is-active/);
+  await expect(page.locator(".rw-work-row.is-active")).toHaveCount(1);
+});
+
+test("Work index preview is keyboard-accessible and absent on touch layouts", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/work/");
+  const firstLink = page.locator("[data-project-card] a").first();
+  await firstLink.focus();
+  await expect(page.locator(".rw-work-preview.is-visible.is-keyboard")).toBeVisible();
+  await expect(firstLink).toHaveAttribute("href", /\/work\//);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await expect(page.locator(".rw-work-columns")).toBeVisible();
+  await expect(page.locator(".rw-work-preview")).toBeHidden();
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    content: document.documentElement.scrollWidth
+  }));
+  expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
+});
+
 test("work filters narrow the visible portfolio without hiding the whole collection", async ({ page }) => {
   await page.goto("/work/");
   const cards = page.locator("[data-project-card]:visible");
