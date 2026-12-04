@@ -494,7 +494,8 @@ button, select { font: inherit; }
 .rw-work-arrow { color:var(--rw-blue); font-size:18px; transition:transform .25s ease; }
 .rw-work-row.is-active .rw-work-name { transform:translateX(18px); }
 .rw-work-row.is-active .rw-work-arrow { transform:translate(3px,-3px); }
-.rw-work-index.has-active .rw-work-row:not(.is-active) { opacity:.28; }
+.rw-work-index.has-active .rw-work-row:not(.is-active) { opacity:1; }
+.rw-work-row.is-active { background:rgba(169,232,247,.08); }
 .rw-work-row-link:focus-visible { outline:3px solid var(--rw-blue); outline-offset:2px; }
 .rw-work-preview {
   position:fixed;
