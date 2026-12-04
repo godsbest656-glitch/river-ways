@@ -228,7 +228,7 @@ const groupMarkup = projectGroups.map((group) => {
 const workContent =
   hero("River Ways / Work", "A catalogue of thinking,<br><em>made visible.</em>", "Explore the systems, studies and demonstrations that show how River Ways connects creative direction, digital experience and demand engineering.") +
   '<section class="rw-page-section"><div class="rw-wrap" data-work-index><div class="rw-work-intro"><div><p class="rw-section-kicker">The collection</p><h2>Know what you are looking at.</h2></div><p>This collection currently contains illustrative capability studies and River Ways-owned demonstrations. No commissioned client case studies or verified client outcomes are being claimed here.</p></div>' +
-  filterMarkup + groupMarkup + "</div></section>" +
+  filterMarkup + '<div class="rw-work-columns" aria-hidden="true"><span>No.</span><span>Project</span><span>Service</span><span>Year</span><span></span></div>' + groupMarkup + "</div></section>" +
   ctaBand("Have a challenge worth shaping?", "Tell us what is changing in your business and what a useful outcome would look like.");
 
 function projectDetailContent(project) {
