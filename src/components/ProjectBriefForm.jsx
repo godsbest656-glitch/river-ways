@@ -21,7 +21,7 @@ function editDistance(left, right) {
 }
 
 function suggestEmail(value) {
-  const match = value.trim().match(/^([^@\\s]+)@([^@\\s]+)$/);
+  const match = value.trim().match(/^([^@\s]+)@([^@\s]+)$/);
   if (!match) return '';
   const known = ['gmail.com', 'outlook.com', 'yahoo.com'];
   const domain = match[2].toLowerCase();
