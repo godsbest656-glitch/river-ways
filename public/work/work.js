@@ -21,6 +21,95 @@ if (workIndex) {
 
   const tokens = (value) => (value || "").split(/\s+/).filter(Boolean);
 
+  const preview = document.createElement("div");
+  preview.className = "rw-work-preview";
+  preview.setAttribute("aria-hidden", "true");
+  preview.innerHTML = '<img alt=""><span>VIEW PROJECT <b aria-hidden="true">↗</b></span>';
+  document.body.appendChild(preview);
+  const previewImage = preview.querySelector("img");
+  const finePointer = window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
+  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  let activeCard = null;
+  let frameId = 0;
+  let lastFrame = 0;
+  let previousX = 0;
+  let tilt = 0;
+  const target = { x: 0, y: 0 };
+  const current = { x: 0, y: 0 };
+
+  const frame = (time) => {
+    if (!activeCard || !finePointer || reduceMotion) {
+      frameId = 0;
+      return;
+    }
+    const delta = lastFrame ? Math.min((time - lastFrame) / 1000, 0.05) : 0.016;
+    lastFrame = time;
+    const ease = Math.min(1, delta * 7);
+    current.x += (target.x - current.x) * ease;
+    current.y += (target.y - current.y) * ease;
+    const velocity = (target.x - previousX) / Math.max(delta, 0.01);
+    tilt = Math.max(-12, Math.min(12, velocity * 0.012));
+    previousX = target.x;
+    const left = Math.max(16, Math.min(window.innerWidth - 316, current.x + 40));
+    const top = Math.max(16, Math.min(window.innerHeight - 396, current.y - 190));
+    preview.style.transform = "translate3d(" + left + "px," + top + "px,0) rotate(" + tilt + "deg)";
+    frameId = window.requestAnimationFrame(frame);
+  };
+
+  const showPreview = (card, event, keyboard = false) => {
+    if (!card) return;
+    activeCard = card;
+    cards.forEach((item) => item.classList.toggle("is-active", item === card));
+    previewImage.src = card.dataset.previewImage || "";
+    previewImage.alt = "";
+    preview.classList.toggle("is-keyboard", keyboard);
+    preview.classList.add("is-visible");
+    if (keyboard) {
+      preview.style.transform = "";
+      return;
+    }
+    if (!finePointer || !event || event.pointerType === "touch") return;
+    target.x = event.clientX;
+    target.y = event.clientY;
+    if (!frameId) {
+      lastFrame = 0;
+      previousX = target.x;
+      current.x = target.x;
+      current.y = target.y;
+      frameId = window.requestAnimationFrame(frame);
+    }
+  };
+
+  const hidePreview = (card) => {
+    if (card && activeCard !== card) return;
+    activeCard = null;
+    cards.forEach((item) => item.classList.remove("is-active"));
+    preview.classList.remove("is-visible", "is-keyboard");
+    if (frameId) window.cancelAnimationFrame(frameId);
+    frameId = 0;
+    lastFrame = 0;
+    tilt = 0;
+  };
+
+  if (finePointer) {
+    cards.forEach((card) => {
+      card.addEventListener("pointerenter", (event) => showPreview(card, event));
+      card.addEventListener("pointermove", (event) => {
+        if (activeCard !== card || event.pointerType === "touch") return;
+        target.x = event.clientX;
+        target.y = event.clientY;
+        if (!frameId && !reduceMotion) frameId = window.requestAnimationFrame(frame);
+      });
+      card.addEventListener("pointerleave", () => hidePreview(card));
+    });
+  }
+
+  cards.forEach((card) => {
+    const link = card.querySelector("a[href]");
+    link?.addEventListener("focus", () => showPreview(card, null, true));
+    link?.addEventListener("blur", () => hidePreview(card));
+  });
+
   const updateResults = () => {
     const category = categoryFilter?.value || "";
     const service = serviceFilter?.value || "";
@@ -39,6 +128,7 @@ if (workIndex) {
 
     if (status) status.textContent = visibleCount + (visibleCount === 1 ? " project shown" : " projects shown");
     if (clearButton) clearButton.hidden = !(category || service);
+    if (activeCard?.hidden) hidePreview(activeCard);
   };
 
   categoryFilter?.addEventListener("change", updateResults);
