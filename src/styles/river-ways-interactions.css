@@ -25,6 +25,7 @@
 .rw-palette-group {padding:12px 10px 6px;color:var(--rw-accent);font:700 9px/1.4 'Manrope',sans-serif;letter-spacing:1.4px;text-transform:uppercase}
 .rw-palette-row {width:100%;display:flex;align-items:center;gap:12px;padding:12px 10px;border:0;border-radius:7px;background:transparent;color:inherit;text-align:left;font:500 13px/1.4 'Manrope',sans-serif;cursor:pointer}
 .rw-palette-row>span:nth-child(2) {display:grid;gap:3px;flex:1}
+.rw-palette-row mark {color:var(--rw-accent);background:transparent;font-weight:800}
 .rw-palette-row small {color:color-mix(in srgb,var(--rw-paper) 55%,transparent);font-size:10px;font-weight:400}
 .rw-palette-row-icon {width:25px;height:25px;display:grid;place-items:center;border:1px solid var(--rw-line);border-radius:6px;color:var(--rw-accent)}
 .rw-palette-row.is-active,.rw-palette-row:hover {background:color-mix(in srgb,var(--rw-accent) 13%,transparent)}
