@@ -38,7 +38,7 @@ test("never grants agents production deployment authority", () => {
 test("approval receipt is bound to exact request, expires and is single-use", () => {
   const payload = { version: "abc123", change: "rotate setting" };
   const receipt = issueApproval({ action: "external_write", target: "provider/config", payload, approver: "owner", expiresAt: 5000 });
-  assert.equal(consumeApproval(receipt, { action: "external_write", target: "provider/config", payload, now: 4000 }).valid, true);
+  assert.equal(consumeApproval(receipt, { action: "external_write", target: "provider/config", payload, now: 4000 }).valid, true);\n  assert.equal(consumeApproval(receipt, { action: "external_write", target: "provider/config", payload, now: 4000 }).valid, false);
   assert.equal(consumeApproval(receipt, { action: "external_write", target: "provider/config", payload: { ...payload, version: "changed" }, now: 4000 }).valid, false);
   assert.equal(consumeApproval(receipt, { action: "external_write", target: "provider/config", payload, now: 6000 }).valid, false);
 });
