@@ -109,3 +109,5 @@
 @media(max-width:760px) { .rw-palette-scrim { padding:78px 12px 20px; } }
 
 .rw-honeypot {position:absolute !important;width:1px !important;height:1px !important;padding:0 !important;margin:-1px !important;overflow:hidden !important;clip:rect(0,0,0,0) !important;white-space:nowrap !important;border:0 !important}
+
+@media(min-width:851px) { .rw-palette-trigger { background:rgba(6,36,58,.96); color:var(--rw-paper); } .rw-palette-trigger kbd { color:var(--sky, #a9e8f7); border-color:rgba(169,232,247,.35); } }
