@@ -65,6 +65,7 @@ export default function ProjectBriefForm({ onSubmit, initialMessage = '', onSucc
 
   return <form className="rw-project-form" onSubmit={submit} noValidate>
     <div className="rw-form-intro"><span>START A PROJECT</span><p>Share the essentials. We’ll take it from there.</p></div>
+    {Object.keys(errors).length > 0 && <p className="rw-form-validation" role="alert">{Object.values(errors).join(" ")}</p>}
     <div className="rw-form-grid">
       <label className="rw-field"><span>Your name</span><input autoComplete="name" value={values.name} onChange={(event) => set('name', event.target.value)} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "rw-name-error" : undefined} />{errors.name && <small id="rw-name-error" className="rw-field-error">{errors.name}</small>}</label>
       <label className="rw-field"><span>Work email</span><input type="email" autoComplete="email" value={values.email} onChange={(event) => set('email', event.target.value)} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "rw-email-error" : undefined} />{errors.email && <small id="rw-email-error" className="rw-field-error">{errors.email}</small>}{suggestion && <button className="rw-fix-chip" type="button" onClick={() => set('email', suggestion)}>Use {suggestion}</button>}</label>
