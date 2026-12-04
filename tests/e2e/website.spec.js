@@ -43,6 +43,18 @@ test("all seven core capabilities and the creative studies are represented", asy
   await expect(page.locator("#studio")).toContainText("Illustrative capability studies");
 });
 
+test("Digital Growth Roadmap exposes six keyboard-selectable gates", async ({ page }) => {
+  await page.goto("/");
+  const roadmap = page.locator("#roadmap");
+  await expect(roadmap).toBeVisible();
+  await expect(roadmap.locator(".rw-roadmap-step")).toHaveCount(6);
+  await expect(roadmap).toContainText("G0");
+  await expect(roadmap).toContainText("G5");
+  await roadmap.locator('[data-roadmap-index="4"]').focus();
+  await expect(roadmap.locator(".rw-roadmap-current-copy")).toContainText("Build");
+  await expect(roadmap.locator('[data-roadmap-index="4"]')).toHaveAttribute("aria-current", "step");
+});
+
 test("Demand Intelligence workflow controls update the selected step", async ({ page }) => {
   await page.goto("/");
   const learn = page.locator(".step-tabs").getByRole("button", { name: /Learn/i });
