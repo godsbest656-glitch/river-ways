@@ -38,7 +38,7 @@ export default function ServicesReel({ items = [] }) {
         <button type="button" aria-label="Next capability" onClick={() => moveTo(active + 1)} disabled={active >= items.length - 1}><ArrowRight size={17} /></button>
       </div>
     </div>
-    <div className="rw-services-reel-track" ref={trackRef} tabIndex={0} aria-label="Scroll through service capabilities">
+    <div className="rw-services-reel-track" ref={trackRef} role="group" tabIndex={0} aria-label="Scroll through service capabilities">
       {items.map((service, index) => {
         const Icon = service.icon;
         return <article
