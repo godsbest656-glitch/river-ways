@@ -30,7 +30,7 @@ test("command palette opens by keyboard and prefills the project brief", async (
   const dialog = page.getByRole("dialog", { name: "River Ways navigation" });
   await expect(dialog).toBeVisible();
   await page.getByRole("textbox", { name: "Search River Ways" }).fill("project");
-  await page.getByRole("option", { name: /Start a project/i }).click();
+  await page.getByRole("option", { name: /Add this to project brief/i }).click();
   await expect(page.locator(".rw-project-form textarea")).toHaveValue("project");
   await expect(page.locator(".rw-project-form input").first()).toBeFocused();
 });
