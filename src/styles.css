@@ -492,3 +492,40 @@ h3 { letter-spacing: -.035em; }
   .hero-copy-centered .hero-note { margin-top: 22px; }
   .current-stage { min-height: 430px; }
 }
+
+
+/* Monsoon technique, rebuilt with River Ways' existing palette and type tokens. */
+@media (min-width: 851px) {
+  .site-header {
+    top: 12px;
+    height: 82px;
+    border: 0;
+    background: transparent;
+    backdrop-filter: none;
+  }
+  .nav-wrap {
+    height: 64px;
+    padding: 0 18px;
+    border: 1px solid rgba(169,232,247,.2);
+    border-radius: 999px;
+    background: rgba(6,36,58,.82);
+    box-shadow: 0 12px 36px rgba(6,36,58,.14);
+    backdrop-filter: blur(18px);
+  }
+  .brand { color: var(--paper); }
+  .main-nav { color: rgba(245,251,253,.82); }
+  .main-nav > a:not(.nav-cta):hover { color: var(--sky); }
+  .nav-cta { background: var(--blue); color: var(--paper); }
+  .nav-cta:hover { background: var(--blue-2); }
+  .rw-palette-trigger { color: var(--paper); }
+}
+@media (max-width: 850px) {
+  .site-header { top: 0; background: rgba(245,251,253,.91); backdrop-filter: blur(18px); }
+  .nav-wrap { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
+}
+@media (max-width: 1120px) and (min-width: 851px) {
+  .nav-wrap { gap: 14px; padding-inline: 13px; }
+  .main-nav { gap: 13px; font-size: 11px; }
+  .nav-cta { padding: 10px 12px; }
+  .rw-palette-trigger { gap: 5px; padding: 8px 9px; font-size: 9px; }
+}
