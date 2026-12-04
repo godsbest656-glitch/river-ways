@@ -16,7 +16,7 @@
 }
 .rw-palette-trigger:hover {background:color-mix(in srgb,var(--rw-accent) 10%,transparent);border-color:var(--rw-accent)}
 .rw-palette-trigger kbd,.rw-palette kbd {padding:3px 5px;border:1px solid currentColor;border-radius:4px;font:10px ui-monospace,monospace;opacity:.65}
-.rw-palette-scrim {position:fixed;z-index:1200;inset:0;display:flex;justify-content:center;align-items:flex-start;padding:clamp(24px,12vh,112px) 16px 24px;background:rgba(4,10,18,.72);backdrop-filter:blur(7px)}
+.rw-palette-scrim {position:fixed;z-index:1200;inset:0;display:flex;justify-content:center;align-items:flex-start;padding:118px 16px 24px;background:rgba(4,10,18,.72);backdrop-filter:blur(4px)}
 .rw-palette {width:min(620px,100%);max-height:min(680px,78vh);display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--rw-line);border-radius:14px;background:var(--rw-deep);color:var(--rw-paper);box-shadow:0 28px 100px rgba(0,0,0,.42)}
 .rw-palette-search {display:flex;align-items:center;gap:12px;padding:17px 19px;border-bottom:1px solid var(--rw-line);color:var(--sky, #a9e8f7);font-size:21px}
 .rw-palette-search input {width:100%;min-width:0;border:0;outline:0;background:transparent;color:inherit;font:400 14px/1.5 'Manrope',sans-serif}
@@ -105,3 +105,5 @@
   .nav-cta { padding:10px 12px; }
   .rw-palette-trigger { gap:5px; padding:8px 9px; font-size:9px; }
 }
+
+@media(max-width:760px) { .rw-palette-scrim { padding:78px 12px 20px; } }
