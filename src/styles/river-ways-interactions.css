@@ -99,3 +99,9 @@
   .rw-palette-trigger>span { font-size: 20px; }
   .rw-palette-trigger kbd { display: none; }
 }
+@media(min-width:851px) and (max-width:1120px) {
+  .nav-wrap { gap:14px; }
+  .main-nav { gap:13px; font-size:11px; }
+  .nav-cta { padding:10px 12px; }
+  .rw-palette-trigger { gap:5px; padding:8px 9px; font-size:9px; }
+}
