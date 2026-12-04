@@ -260,6 +260,7 @@ test("Growth Diagnostic carries only approved journey and attribution context in
   expect(submittedPayload.utmTerm).toBe("demand-engineering");
   expect(submittedPayload.journey).toBe("growth-diagnostic");
   expect(submittedPayload.engagement).toBe("diagnostic");
+  expect(submittedPayload.website).toBe("");
   expect(submittedPayload.answers).toBeUndefined();
   expect(submittedPayload.score).toBeUndefined();
 });
