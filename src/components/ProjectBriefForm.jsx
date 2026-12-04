@@ -21,10 +21,11 @@ export default function ProjectBriefForm({ onSubmit, initialMessage = '', onSucc
     name: '', email: '', company: '', message: initialMessage,
     timeline: TIMELINES[1], budget: BUDGETS[1]
   });
-  const [services, setServices] = useState([]);
+  const [services, setServices] = useState(['Demand strategy']);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
   const [submitError, setSubmitError] = useState('');
+  const [successMessage, setSuccessMessage] = useState('');
   const suggestion = useMemo(() => suggestEmail(values.email), [values.email]);
 
   useEffect(() => {
@@ -40,7 +41,6 @@ export default function ProjectBriefForm({ onSubmit, initialMessage = '', onSucc
     const next = {};
     if (!values.name.trim()) next.name = 'Add your name.';
     if (!EMAIL_RE.test(values.email.trim())) next.email = 'Enter a valid email address.';
-    if (!values.message.trim()) next.message = 'Tell us a little about the project.';
     if (!services.length) next.services = 'Choose at least one area.';
     setErrors(next);
     if (Object.keys(next).length) return;
@@ -54,6 +54,7 @@ export default function ProjectBriefForm({ onSubmit, initialMessage = '', onSucc
       const result = await onSubmit({ ...values, services });
       if (!result || result.ok !== true) throw new Error(result?.message || 'We could not send your enquiry. Please try again.');
       setStatus('success');
+      setSuccessMessage(result.message || 'Thank you. Your enquiry has been received.');
       notify('Enquiry received', { description: result.reference ? 'Reference: ' + result.reference : 'Your project brief has been sent.' });
       onSuccess?.(result);
     } catch (error) {
@@ -65,8 +66,8 @@ export default function ProjectBriefForm({ onSubmit, initialMessage = '', onSucc
   return <form className="rw-project-form" onSubmit={submit} noValidate>
     <div className="rw-form-intro"><span>START A PROJECT</span><p>Share the essentials. We’ll take it from there.</p></div>
     <div className="rw-form-grid">
-      <label className="rw-field"><span>Your name</span><input autoComplete="name" value={values.name} onChange={(event) => set('name', event.target.value)} aria-invalid={Boolean(errors.name)} />{errors.name && <small className="rw-field-error">{errors.name}</small>}</label>
-      <label className="rw-field"><span>Work email</span><input type="email" autoComplete="email" value={values.email} onChange={(event) => set('email', event.target.value)} aria-invalid={Boolean(errors.email)} />{errors.email && <small className="rw-field-error">{errors.email}</small>}{suggestion && <button className="rw-fix-chip" type="button" onClick={() => set('email', suggestion)}>Use {suggestion}</button>}</label>
+      <label className="rw-field"><span>Your name</span><input autoComplete="name" value={values.name} onChange={(event) => set('name', event.target.value)} aria-invalid={Boolean(errors.name)} aria-describedby={errors.name ? "rw-name-error" : undefined} />{errors.name && <small id="rw-name-error" className="rw-field-error">{errors.name}</small>}</label>
+      <label className="rw-field"><span>Work email</span><input type="email" autoComplete="email" value={values.email} onChange={(event) => set('email', event.target.value)} aria-invalid={Boolean(errors.email)} aria-describedby={errors.email ? "rw-email-error" : undefined} />{errors.email && <small id="rw-email-error" className="rw-field-error">{errors.email}</small>}{suggestion && <button className="rw-fix-chip" type="button" onClick={() => set('email', suggestion)}>Use {suggestion}</button>}</label>
     </div>
     <label className="rw-field"><span>Company <i>Optional</i></span><input autoComplete="organization" value={values.company} onChange={(event) => set('company', event.target.value)} /></label>
     <fieldset className="rw-choice-field"><legend>What do you need? <i>Select all that apply</i></legend><div className="rw-chip-list">{SERVICES.map((service) => <button key={service} type="button" className={services.includes(service) ? 'rw-choice-chip is-selected' : 'rw-choice-chip'} aria-pressed={services.includes(service)} onClick={() => toggleService(service)}>{service}</button>)}</div>{errors.services && <small className="rw-field-error">{errors.services}</small>}</fieldset>
@@ -76,7 +77,7 @@ export default function ProjectBriefForm({ onSubmit, initialMessage = '', onSucc
     </div>
     <label className="rw-field"><span>Tell us about the project</span><textarea rows={4} maxLength={600} value={values.message} onChange={(event) => set('message', event.target.value)} aria-invalid={Boolean(errors.message)} /><small className="rw-character-count">{values.message.length}/600</small>{errors.message && <small className="rw-field-error">{errors.message}</small>}</label>
     {submitError && <p className="rw-form-status is-error" role="alert">{submitError}</p>}
-    {status === 'success' && <p className="rw-form-status is-success" role="status">Thank you. Your enquiry has been received.</p>}
+    {status === 'success' && <p className="rw-form-status is-success" role="status">{successMessage}</p>}
     <button className="rw-submit-button" type="submit" disabled={status === 'submitting' || status === 'success'}><span>{status === 'submitting' ? 'Sending…' : status === 'success' ? 'Enquiry received' : 'Send project enquiry'}</span><span aria-hidden="true">↗</span></button>
     <p className="rw-form-footnote">Your information is used to respond to this enquiry. Please do not include passwords or payment details. See the <a href="/privacy/">privacy notice</a>.</p>
   </form>;
