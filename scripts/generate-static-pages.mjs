@@ -182,17 +182,18 @@ const truthLabels = { delivered: "Delivered", illustrative: "Illustrative", "not
 
 function projectCard(project) {
   const cover = project.media.cover;
+  const serviceLabels = (project.services || []).map(getServiceLabel).filter(Boolean);
+  const year = project.publishedAt ? String(new Date(project.publishedAt).getFullYear()) : "—";
   const categoryTokens = (project.categories || []).join(" ");
   const serviceTokens = (project.services || []).join(" ");
-  const serviceLabels = (project.services || []).map(getServiceLabel).filter(Boolean);
-  return '<article class="rw-project-card" data-project-card data-project-id="' + escapeHtml(project.id) + '" data-categories="' + escapeHtml(categoryTokens) + '" data-services="' + escapeHtml(serviceTokens) + '" data-type="' + escapeHtml(project.type) + '">' +
-    '<a class="rw-project-card-link" href="/work/' + escapeHtml(project.slug) + '/">' +
-    '<div class="rw-project-card-media"><img src="' + escapeHtml(cover.src) + '" alt="' + escapeHtml(cover.alt) + '" width="' + cover.width + '" height="' + cover.height + '" loading="lazy" decoding="async"></div>' +
-    '<div class="rw-project-card-body"><div class="rw-project-badges"><span class="rw-project-badge">' + escapeHtml(project.typeLabel) + '</span><span class="rw-project-badge rw-project-truth">' + escapeHtml(truthLabels[project.deliveryTruth] || "Project") + "</span></div>" +
-    "<h3>" + escapeHtml(project.title) + '</h3><p class="rw-project-card-summary">' + escapeHtml(project.summary) + "</p>" +
-    (serviceLabels.length ? '<div class="rw-project-detail-meta">' + serviceLabels.map((label) => "<span>" + escapeHtml(label) + "</span>").join("") + "</div>" : "") +
-    (project.disclaimer ? '<p class="rw-project-disclaimer">' + escapeHtml(project.disclaimer) + "</p>" : "") +
-    '<span class="rw-project-link-label">Explore this project <span aria-hidden="true">↗</span></span></div></a></article>';
+  return '<article class="rw-work-row" data-project-card data-project-id="' + escapeHtml(project.id) + '" data-categories="' + escapeHtml(categoryTokens) + '" data-services="' + escapeHtml(serviceTokens) + '" data-type="' + escapeHtml(project.type) + '" data-preview-image="' + escapeHtml(cover.src) + '" data-preview-alt="' + escapeHtml(cover.alt) + '">' +
+    '<a class="rw-work-row-link" href="/work/' + escapeHtml(project.slug) + '/" aria-label="View project: ' + escapeHtml(project.title) + '">' +
+    '<span class="rw-work-number">' + String(project.order || 0).padStart(2, "0") + '</span>' +
+    '<span class="rw-work-name"><strong>' + escapeHtml(project.title) + '</strong><small>' + escapeHtml(project.typeLabel) + '</small></span>' +
+    '<span class="rw-work-service">' + escapeHtml(serviceLabels.join(" · ") || "—") + '</span>' +
+    '<span class="rw-work-year">' + year + '</span>' +
+    '<span class="rw-work-arrow" aria-hidden="true">↗</span>' +
+    '</a></article>';
 }
 
 const usedCategories = CATEGORIES.filter((category) => projects.some((project) => project.categories.includes(category.id)));
