@@ -70,12 +70,6 @@
 .rw-submit-button:disabled {cursor:wait;opacity:.7}
 .rw-form-footnote {margin:0;color:#73777b;font:10px/1.6 Inter,sans-serif}
 .rw-form-footnote a {color:inherit;text-decoration:underline;text-underline-offset:2px}
-@media(max-width:600px) {
-  .nav-wrap { gap: 12px; }
-  .rw-palette-trigger { gap: 0; padding: 8px 11px; font-size: 0; }
-  .rw-palette-trigger>span { font-size: 20px; }
-  .rw-palette-trigger kbd { display: none; }
-}
 @media(max-width:760px) {
   .rw-palette-trigger {padding:8px 10px;font-size:9px}
   .rw-palette-trigger kbd {display:none}
@@ -85,4 +79,11 @@
 @media(prefers-reduced-motion:reduce) {
   .rw-toast,.rw-toast-progress {animation:none}
   .rw-palette-trigger,.rw-submit-button,.rw-choice-chip,.rw-segment-list button {transition:none}
+}
+
+@media(max-width:600px) {
+  .nav-wrap { gap: 12px; }
+  .rw-palette-trigger { gap: 0; padding: 8px 11px; font-size: 0; }
+  .rw-palette-trigger>span { font-size: 20px; }
+  .rw-palette-trigger kbd { display: none; }
 }
