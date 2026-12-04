@@ -162,6 +162,19 @@ test("invalid enquiry input is explained without a network request", async ({ pa
   await expect(page).toHaveURL(/#contact$/);
 });
 
+test("project brief offers a one-tap email correction and selectable service chips", async ({ page }) => {
+  await page.goto("/#contact");
+  const email = page.getByLabel("Work email");
+  await email.fill("hello@gmai.com");
+  const correction = page.getByRole("button", { name: "Use hello@gmail.com" });
+  await expect(correction).toBeVisible();
+  await correction.click();
+  await expect(email).toHaveValue("hello@gmail.com");
+  const websiteService = page.getByRole("button", { name: "Website & CRO" });
+  await websiteService.click();
+  await expect(websiteService).toHaveAttribute("aria-pressed", "true");
+});
+
 test("saved-but-unnotified enquiry response is described honestly", async ({ page }) => {
   await page.route("**/api/contact", (route) => route.fulfill({
     status: 202,
