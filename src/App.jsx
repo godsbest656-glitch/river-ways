@@ -168,7 +168,7 @@ export default function App() {
     setProjectMessage(message);
     closeMenu();
     document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
-    window.setTimeout(() => document.querySelector('.rw-project-form input')?.focus(), 450);
+    window.setTimeout(() => document.querySelector('.rw-project-form input[autocomplete="name"]')?.focus(), 450);
   };
 
   useEffect(() => {
