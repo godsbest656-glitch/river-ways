@@ -529,3 +529,64 @@ h3 { letter-spacing: -.035em; }
   .nav-cta { padding: 10px 12px; }
   .rw-palette-trigger { gap: 5px; padding: 8px 9px; font-size: 9px; }
 }
+
+
+/* Selene technique: scroll-aware roadmap using one observer and an SVG progress path. */
+.rw-roadmap-section {
+  overflow:clip;
+  background:var(--deep);
+  color:var(--paper);
+}
+.rw-roadmap-heading {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(260px,.65fr);
+  align-items:end;
+  gap:48px;
+  margin-bottom:64px;
+}
+.rw-roadmap-heading h2 {
+  margin:18px 0 0;
+  color:var(--paper);
+  font:500 clamp(42px,6vw,76px)/.98 var(--serif,Georgia,serif);
+  letter-spacing:-.045em;
+}
+.rw-roadmap-heading h2 em {color:var(--sky);font-weight:400}
+.rw-roadmap-heading>p {max-width:390px;margin:0 0 5px;color:rgba(245,251,253,.7);font-size:13px;line-height:1.8}
+.rw-roadmap-layout {display:grid;grid-template-columns:minmax(280px,.78fr) minmax(0,1.22fr);gap:clamp(40px,7vw,100px);align-items:start}
+.rw-roadmap-current {position:sticky;top:126px;min-height:490px;display:flex;align-items:center}
+.rw-roadmap-path {position:absolute;top:0;bottom:0;left:0;width:96px;height:100%;overflow:visible}
+.rw-roadmap-path-base,.rw-roadmap-path-progress {fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.rw-roadmap-path-base {stroke:rgba(169,232,247,.18)}
+.rw-roadmap-path-progress {stroke:var(--sky);stroke-linecap:round;transition:stroke-dashoffset .55s cubic-bezier(.16,1,.3,1)}
+.rw-roadmap-current-copy {position:relative;z-index:1;margin-left:110px;max-width:270px}
+.rw-roadmap-kicker {display:block;color:var(--sky);font:700 9px/1.4 ui-monospace,monospace;letter-spacing:.13em}
+.rw-roadmap-current-copy>strong {display:block;margin:22px 0 8px;color:rgba(169,232,247,.45);font:500 clamp(52px,7vw,82px)/1 var(--serif,Georgia,serif)}
+.rw-roadmap-current-copy h3 {margin:0;color:var(--paper);font:500 32px/1.1 var(--serif,Georgia,serif)}
+.rw-roadmap-current-copy p {margin:12px 0 0;color:rgba(245,251,253,.65);font-size:12px;line-height:1.7}
+.rw-roadmap-list {display:grid}
+.rw-roadmap-step {min-height:164px;display:grid;grid-template-columns:48px minmax(0,1fr) 24px;align-items:start;gap:20px;padding:27px 0;border-top:1px solid rgba(169,232,247,.18);outline-offset:8px;transition:opacity .25s ease,transform .35s cubic-bezier(.16,1,.3,1)}
+.rw-roadmap-step:last-child {border-bottom:1px solid rgba(169,232,247,.18)}
+.rw-roadmap-step-code {padding-top:4px;color:rgba(169,232,247,.45);font:500 10px ui-monospace,monospace}
+.rw-roadmap-step-label {color:var(--sky);font:700 9px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase}
+.rw-roadmap-step h3 {margin:9px 0 7px;color:var(--paper);font:500 25px/1.15 var(--serif,Georgia,serif)}
+.rw-roadmap-step p {max-width:480px;margin:0;color:rgba(245,251,253,.62);font-size:11px;line-height:1.75}
+.rw-roadmap-step-arrow {padding-top:2px;color:rgba(169,232,247,.45);transition:transform .25s,color .25s}
+.rw-roadmap-step.is-active {transform:translateX(8px)}
+.rw-roadmap-step.is-active .rw-roadmap-step-code,.rw-roadmap-step.is-active .rw-roadmap-step-arrow {color:var(--sky)}
+.rw-roadmap-step.is-active .rw-roadmap-step-arrow {transform:translate(3px,-3px)}
+.rw-roadmap-step:focus-visible {outline:2px solid var(--sky);outline-offset:5px}
+@media(max-width:850px) {
+  .rw-roadmap-heading {grid-template-columns:1fr;gap:20px;margin-bottom:36px}
+  .rw-roadmap-layout {grid-template-columns:1fr;gap:12px}
+  .rw-roadmap-current {position:relative;top:auto;min-height:190px;align-items:center}
+  .rw-roadmap-path {width:72px;height:190px}
+  .rw-roadmap-current-copy {margin-left:88px}
+  .rw-roadmap-current-copy>strong {margin:10px 0 3px;font-size:48px}
+  .rw-roadmap-current-copy h3 {font-size:26px}
+  .rw-roadmap-step {min-height:140px;grid-template-columns:38px minmax(0,1fr) 18px;gap:12px;padding:22px 0}
+  .rw-roadmap-step h3 {font-size:22px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .rw-roadmap-path-progress,.rw-roadmap-step,.rw-roadmap-step-arrow {transition:none}
+  .rw-roadmap-step.is-active {transform:none}
+}
