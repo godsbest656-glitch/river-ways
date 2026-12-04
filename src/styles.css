@@ -515,8 +515,8 @@ h3 { letter-spacing: -.035em; }
   .brand { color: var(--paper); }
   .main-nav { color: rgba(245,251,253,.82); }
   .main-nav > a:not(.nav-cta):hover { color: var(--sky); }
-  .nav-cta { background: var(--blue); color: var(--paper); }
-  .nav-cta:hover { background: var(--blue-2); }
+  .nav-cta { background: var(--blue-2); color: var(--paper); }
+  .nav-cta:hover { background: var(--deep); }
   .rw-palette-trigger { color: var(--paper); }
 }
 @media (max-width: 850px) {
