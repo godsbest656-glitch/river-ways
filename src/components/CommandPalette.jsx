@@ -37,6 +37,7 @@ const DEFAULT_ITEMS = [
   { group: 'Explore', label: 'Creative studio', href: '#studio' },
   { group: 'Explore', label: 'Demand intelligence', href: '#intelligence' },
   { group: 'Explore', label: 'Our method', href: '#method' },
+  { group: 'Explore', label: 'Digital Growth Roadmap', href: '#roadmap' },
   { group: 'Explore', label: 'Frequently asked questions', href: '#faq' },
   { group: 'Explore', label: 'Selected work', href: '/work/' },
   { group: 'Explore', label: 'Insights', href: '/insights/' },
