@@ -32,16 +32,16 @@ function highlightLabel(label, query) {
 
 const DEFAULT_ITEMS = [
   { group: 'Start', label: 'Start a project', hint: 'Open the project brief', action: 'project' },
-  { group: 'Explore', label: 'Our approach', href: '#approach' },
-  { group: 'Explore', label: 'Capabilities', href: '#services' },
-  { group: 'Explore', label: 'Creative studio', href: '#studio' },
-  { group: 'Explore', label: 'Demand intelligence', href: '#intelligence' },
-  { group: 'Explore', label: 'Our method', href: '#method' },
-  { group: 'Explore', label: 'Digital Growth Roadmap', href: '#roadmap' },
-  { group: 'Explore', label: 'Frequently asked questions', href: '#faq' },
-  { group: 'Explore', label: 'Selected work', href: '/work/' },
-  { group: 'Explore', label: 'Insights', href: '/insights/' },
-  { group: 'Explore', label: 'About River Ways', href: '/about/' },
+  { group: 'Go to', label: 'Our approach', href: '#approach' },
+  { group: 'Go to', label: 'Capabilities', href: '#services' },
+  { group: 'Go to', label: 'Creative studio', href: '#studio' },
+  { group: 'Go to', label: 'Demand intelligence', href: '#intelligence' },
+  { group: 'Go to', label: 'Our method', href: '#method' },
+  { group: 'Go to', label: 'Digital Growth Roadmap', href: '#roadmap' },
+  { group: 'Go to', label: 'Frequently asked questions', href: '#faq' },
+  { group: 'Work', label: 'Selected work', href: '/work/' },
+  { group: 'Work', label: 'Insights', href: '/insights/' },
+  { group: 'Go to', label: 'About River Ways', href: '/about/' },
 ];
 
 export default function CommandPalette({ items = DEFAULT_ITEMS, onStartProject, triggerLabel = 'Explore River Ways' }) {
