@@ -187,11 +187,11 @@ function projectCard(project) {
   const categoryTokens = (project.categories || []).join(" ");
   const serviceTokens = (project.services || []).join(" ");
   return '<article class="rw-work-row" data-project-card data-project-id="' + escapeHtml(project.id) + '" data-categories="' + escapeHtml(categoryTokens) + '" data-services="' + escapeHtml(serviceTokens) + '" data-type="' + escapeHtml(project.type) + '" data-preview-image="' + escapeHtml(cover.src) + '" data-preview-alt="' + escapeHtml(cover.alt) + '">' +
-    '<a class="rw-work-row-link" href="/work/' + escapeHtml(project.slug) + '/" aria-label="View project: ' + escapeHtml(project.title) + '">' +
-    '<span class="rw-work-number">' + String(project.order || 0).padStart(2, "0") + '</span>' +
+    '<a class="rw-work-row-link" href="/work/' + escapeHtml(project.slug) + '/">' +
+    '<span class="rw-work-number"><span class="rw-sr-only">Project number </span>' + String(project.order || 0).padStart(2, "0") + '</span>' +
     '<span class="rw-work-name"><strong>' + escapeHtml(project.title) + '</strong><small>' + escapeHtml(project.typeLabel) + '</small></span>' +
-    '<span class="rw-work-service">' + escapeHtml(serviceLabels.join(" · ") || "—") + '</span>' +
-    '<span class="rw-work-year">' + year + '</span>' +
+    '<span class="rw-work-service"><span class="rw-sr-only">Service: </span>' + escapeHtml(serviceLabels.join(" · ") || "—") + '</span>' +
+    '<span class="rw-work-year"><span class="rw-sr-only">' + (project.publishedAt ? "Year " : "Year not specified ") + '</span>' + (project.publishedAt ? year : '<span aria-hidden="true">—</span>') + '</span>' +
     '<span class="rw-work-arrow" aria-hidden="true">↗</span>' +
     '</a></article>';
 }
