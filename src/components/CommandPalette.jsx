@@ -5,13 +5,29 @@ function matchScore(query, label) {
   const text = label.toLowerCase();
   let cursor = 0;
   let score = 0;
+  let previousMatch = -2;
   for (let i = 0; i < text.length && cursor < q.length; i += 1) {
     if (text[i] === q[cursor]) {
       score += (i === 0 || /[\s/_-]/.test(text[i - 1] || '') ? 3 : 1);
+      if (i === previousMatch + 1) score += 4;
+      previousMatch = i;
       cursor += 1;
     }
   }
   return cursor === q.length ? score : -1;
+}
+
+function highlightLabel(label, query) {
+  const clean = query.trim().toLowerCase();
+  if (!clean) return label;
+  let cursor = 0;
+  return [...label].map((character, index) => {
+    if (cursor < clean.length && character.toLowerCase() === clean[cursor]) {
+      cursor += 1;
+      return <mark key={index}>{character}</mark>;
+    }
+    return <React.Fragment key={index}>{character}</React.Fragment>;
+  });
 }
 
 const DEFAULT_ITEMS = [
@@ -39,9 +55,15 @@ export default function CommandPalette({ items = DEFAULT_ITEMS, onStartProject, 
   const matches = useMemo(() => {
     const clean = query.trim();
     if (!clean) return items.map((item) => ({ item, score: 0 }));
-    return items.map((item) => ({ item, score: matchScore(clean, item.label) }))
+    const ranked = items
+      .filter((item) => item.action !== 'project')
+      .map((item) => ({ item, score: matchScore(clean, item.label) }))
       .filter((entry) => entry.score >= 0)
       .sort((a, b) => b.score - a.score);
+    return [...ranked, {
+      item: { group: 'Start', label: 'Add this to project brief', hint: 'Prefill your enquiry with this search', action: 'project' },
+      score: -1
+    }];
   }, [items, query]);
 
   const close = () => {
@@ -126,13 +148,14 @@ export default function CommandPalette({ items = DEFAULT_ITEMS, onStartProject, 
         <label className="rw-palette-search"><span aria-hidden="true">⌕</span><input ref={inputRef} value={query} onChange={(event) => setQuery(event.target.value)} onKeyDown={onInputKeyDown} placeholder="Search pages, services and actions…" aria-label="Search River Ways" /></label>
         <div className="rw-palette-results" role="listbox" aria-label="Destinations">
           {matches.map(({ item }, index) => {
-            const heading = item.group && item.group !== lastGroup;
-            lastGroup = item.group || lastGroup;
+            const groupName = query.trim() ? 'Best matches' : item.group;
+            const heading = groupName && groupName !== lastGroup;
+            lastGroup = groupName || lastGroup;
             return <React.Fragment key={item.label}>
-              {heading && <div className="rw-palette-group">{item.group}</div>}
+              {heading && <div className="rw-palette-group">{groupName}</div>}
               <button ref={(node) => { rowsRef.current[index] = node; }} type="button" role="option" aria-selected={active === index} className={active === index ? 'rw-palette-row is-active' : 'rw-palette-row'} onMouseEnter={() => setActive(index)} onClick={() => run(item)}>
                 <span className="rw-palette-row-icon" aria-hidden="true">{item.action === 'project' ? '✳' : '↗'}</span>
-                <span>{item.label}{item.hint && <small>{item.hint}</small>}</span>
+                <span>{highlightLabel(item.label, query)}{item.hint && <small>{item.hint}</small>}</span>
                 {item.action === 'project' && <kbd>↵</kbd>}
               </button>
             </React.Fragment>;
