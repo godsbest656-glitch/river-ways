@@ -54,7 +54,7 @@ export default function ProjectBriefForm({ onSubmit, initialMessage = '', onSucc
       const result = await onSubmit({ ...values, services });
       if (!result || result.ok !== true) throw new Error(result?.message || 'We could not send your enquiry. Please try again.');
       setStatus('success');
-      setSuccessMessage(result.message || 'Thank you. Your enquiry has been received.');
+      setSuccessMessage((result.message || 'Thank you. Your enquiry has been received.') + (result.reference ? ' Reference: ' + result.reference : ''));
       notify('Enquiry received', { description: result.reference ? 'Reference: ' + result.reference : 'Your project brief has been sent.' });
       onSuccess?.(result);
     } catch (error) {
