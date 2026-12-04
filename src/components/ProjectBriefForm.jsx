@@ -101,6 +101,7 @@ export default function ProjectBriefForm({ onSubmit, initialMessage = '', onSucc
   };
 
   return <form className="rw-project-form" onSubmit={submit} noValidate>
+      <label className="rw-honeypot" aria-hidden="true">Leave this field empty<input name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={(event) => set('website', event.target.value)} /></label>
     <div className="rw-form-intro"><span>START A PROJECT</span><p>Share the essentials. We’ll take it from there.</p></div>
     {Object.keys(errors).length > 0 && <p className="rw-form-validation" role="alert">{Object.values(errors).join(" ")}</p>}
     <div className="rw-form-grid">
