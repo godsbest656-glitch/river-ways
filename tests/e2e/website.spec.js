@@ -35,6 +35,16 @@ test("command palette opens by keyboard and prefills the project brief", async (
   await expect(page.locator(".rw-project-form input").first()).toBeFocused();
 });
 
+test("service reel navigates seven capabilities with focus-pull state", async ({ page }) => {
+  await page.goto("/");
+  const reel = page.getByRole("region", { name: "River Ways service capabilities" });
+  await expect(reel.locator(".rw-service-slide")).toHaveCount(7);
+  await expect(reel.locator(".rw-service-slide.is-active")).toContainText("Creative Demand Engineering");
+  await reel.getByRole("button", { name: "Next capability" }).click();
+  await expect(reel.locator(".rw-services-reel-count")).toContainText("02");
+  await expect(reel.locator(".rw-service-slide.is-active")).toContainText("Websites & Digital Experiences");
+});
+
 test("all seven core capabilities and the creative studies are represented", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#services .service-feature")).toHaveCount(3);
