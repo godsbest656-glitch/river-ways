@@ -32,7 +32,7 @@ test("command palette opens by keyboard and prefills the project brief", async (
   await page.getByRole("textbox", { name: "Search River Ways" }).fill("project");
   await page.getByRole("button", { name: /Add this to project brief/i }).click();
   await expect(page.locator(".rw-project-form textarea")).toHaveValue("project");
-  await expect(page.locator(".rw-project-form input").first()).toBeFocused();
+  await expect(page.locator(".rw-project-form input[autocomplete=\"name\"]")).toBeFocused();
 });
 
 test("service reel navigates seven capabilities with focus-pull state", async ({ page }) => {
