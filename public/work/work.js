@@ -118,6 +118,11 @@ if (workIndex) {
 
   cards.forEach((card) => {
     const link = card.querySelector("a[href]");
+    link?.addEventListener("click", () => {
+      if (!reduceMotion && preview.classList.contains("is-visible")) {
+        previewImage.style.viewTransitionName = "rw-project-cover";
+      }
+    });
     link?.addEventListener("focus", () => showPreview(card, null, true));
     link?.addEventListener("blur", () => hidePreview(card));
   });
