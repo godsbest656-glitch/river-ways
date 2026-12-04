@@ -23,6 +23,18 @@ test("homepage explains the proposition and exposes clear routes", async ({ page
   }
 });
 
+
+test("command palette opens by keyboard and prefills the project brief", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Control+k");
+  const dialog = page.getByRole("dialog", { name: "River Ways navigation" });
+  await expect(dialog).toBeVisible();
+  await page.getByRole("textbox", { name: "Search River Ways" }).fill("project");
+  await page.getByRole("option", { name: /Start a project/i }).click();
+  await expect(page.locator(".rw-project-form textarea")).toHaveValue("project");
+  await expect(page.locator(".rw-project-form input").first()).toBeFocused();
+});
+
 test("all seven core capabilities and the creative studies are represented", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#services .service-feature")).toHaveCount(3);
@@ -102,8 +114,8 @@ test("work filters narrow the visible portfolio without hiding the whole collect
 
 test("invalid enquiry input is explained without a network request", async ({ page }) => {
   await page.goto("/#contact");
-  await page.getByRole("button", { name: /Send my enquiry/i }).click();
-  await expect(page.getByRole("alert")).toContainText("Add your name and a valid email address");
+  await page.getByRole("button", { name: /Send project enquiry/i }).click();
+  await expect(page.getByRole("alert")).toContainText("Add your name.");
   await expect(page).toHaveURL(/#contact$/);
 });
 
@@ -123,7 +135,7 @@ test("saved-but-unnotified enquiry response is described honestly", async ({ pag
   await page.goto("/#contact");
   await page.getByLabel("Your name").fill("Preview Test");
   await page.getByLabel("Work email").fill("preview@example.com");
-  await page.getByRole("button", { name: /Send my enquiry/i }).click();
+  await page.getByRole("button", { name: /Send project enquiry/i }).click();
   await expect(page.getByRole("status")).toContainText("safely recorded");
   await expect(page.getByRole("status")).toContainText("preview-reference-001");
 });
@@ -162,7 +174,7 @@ test("Growth Diagnostic carries only approved journey and attribution context in
 
   await page.getByLabel("Your name").fill("Attribution QA");
   await page.getByLabel("Work email").fill("attribution-test@example.com");
-  await page.getByRole("button", { name: /Send my enquiry/i }).click();
+  await page.getByRole("button", { name: /Send project enquiry/i }).click();
   await expect.poll(() => submittedPayload).toBeTruthy();
   expect(submittedPayload.source).toBe("campaign");
   expect(submittedPayload.landingPage).toBe("/growth-diagnostic/");
