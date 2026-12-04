@@ -41,7 +41,7 @@ export default function ServicesReel({ items = [] }) {
     <div className="rw-services-reel-track" ref={trackRef} role="group" tabIndex={0} aria-label="Scroll through service capabilities">
       {items.map((service, index) => {
         const Icon = service.icon;
-        return <article
+        return <div
           className={active === index ? 'rw-service-slide is-active' : 'rw-service-slide'}
           key={service.number}
           data-service-index={index}
@@ -64,7 +64,7 @@ export default function ServicesReel({ items = [] }) {
             <div className="rw-service-slide-tags">{service.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
             <a href="#contact">Discuss this capability <ArrowUpRight size={16} /></a>
           </div>
-        </article>;
+        </div>;
       })}
     </div>
   </div>;
