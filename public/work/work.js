@@ -60,8 +60,9 @@ if (workIndex) {
     if (!card) return;
     activeCard = card;
     cards.forEach((item) => item.classList.toggle("is-active", item === card));
+    workIndex.classList.add("has-active");
     previewImage.src = card.dataset.previewImage || "";
-    previewImage.alt = "";
+    previewImage.alt = card.dataset.previewAlt || "";
     preview.classList.toggle("is-keyboard", keyboard);
     preview.classList.add("is-visible");
     if (keyboard) {
@@ -71,6 +72,12 @@ if (workIndex) {
     if (!finePointer || !event || event.pointerType === "touch") return;
     target.x = event.clientX;
     target.y = event.clientY;
+    if (reduceMotion) {
+      const left = Math.max(16, Math.min(window.innerWidth - 316, target.x + 40));
+      const top = Math.max(16, Math.min(window.innerHeight - 396, target.y - 190));
+      preview.style.transform = "translate3d(" + left + "px," + top + "px,0)";
+      return;
+    }
     if (!frameId) {
       lastFrame = 0;
       previousX = target.x;
@@ -84,6 +91,7 @@ if (workIndex) {
     if (card && activeCard !== card) return;
     activeCard = null;
     cards.forEach((item) => item.classList.remove("is-active"));
+    workIndex.classList.remove("has-active");
     preview.classList.remove("is-visible", "is-keyboard");
     if (frameId) window.cancelAnimationFrame(frameId);
     frameId = 0;
