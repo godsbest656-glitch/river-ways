@@ -7,13 +7,14 @@ This branch implements original River Ways interactions based on the December 4 
 ## Phase 1
 
 - **Folio:** project brief form with inline validation, one-tap email correction, service chips, timeline and budget controls, character ring, request-bound magnetic submit state, status toasts and a keyboard-accessible command palette.
-- **Monsoon:** desktop frosted pill navigation rebuilt with the existing River Ways tokens; existing hero eyebrow, staggered hero entrance and capability strip are retained. No kit film is shipped.
+- **Monsoon:** desktop frosted pill navigation rebuilt with the existing River Ways tokens; existing hero eyebrow, hero entrance and capability strip are retained. No kit film is shipped.
 - **Sato:** Work index converted to an accessible project list with service and year columns, cursor-follow preview on fine pointers, keyboard focus preview, reduced-motion fallback and progressive same-origin image transition into each project route.
 - Existing project records and the /api/contact endpoint remain the source of truth. Attribution fields and the existing storage/notification path are preserved.
 
 ## Phase 2
 
 - **Selene:** the six-gate Digital Growth Roadmap (G0 Decide through G5 Release) uses one IntersectionObserver for discrete active-stage changes and a scroll-drawn SVG path. It does not set React state on every scroll tick.
+- **Selene services reel:** not yet implemented; the roadmap is the first scroll-driven piece. The pinned horizontal reel and focus-pull treatment remain open Phase 2 work.
 - **Vitre:** the nine-layer DEOS stack is implemented as an original CSS layer stack but remains disabled by default. The nine labels are a historical working draft, not canonically approved. Enable only after owner approval with VITE_FEATURE_DEOS_STACK=true.
 - **Folio lead operations:** not started. The brief requires enquiry storage to be tested end-to-end first; the internal screen must also sit behind authentication.
 
