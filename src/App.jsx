@@ -4,6 +4,7 @@ import { createProjectSource, projectRecords } from './portfolio/index.js';
 import CommandPalette from './components/CommandPalette.jsx';
 import ProjectBriefForm from './components/ProjectBriefForm.jsx';
 import { submitRiverWaysEnquiry } from './integrations/submitRiverWaysEnquiry.js';
+import DigitalGrowthRoadmap from './components/DigitalGrowthRoadmap.jsx';
 import { ScrollGallery } from './portfolio/components/index.js';
 import { DeferredLiquidGlassStage, DeferredGlassCard } from './components/DeferredLiquidGlass.jsx';
 import {
@@ -474,6 +475,8 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        <DigitalGrowthRoadmap />
 
         <section className="section principles-section reveal-section" id="principles" data-reveal>
           <div className="container principles-layout">
