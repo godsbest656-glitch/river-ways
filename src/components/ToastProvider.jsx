@@ -19,7 +19,7 @@ export function ToastProvider({ children }) {
 
   return <ToastContext.Provider value={value}>
     {children}
-    <div className="rw-toast-stack" aria-label="Notifications" aria-live="polite" aria-relevant="additions">
+    <div className="rw-toast-stack" role="region" aria-label="Notifications" aria-live="polite" aria-relevant="additions">
       {items.map((item) => <Toast key={item.id} item={item} onDismiss={dismiss} />)}
     </div>
   </ToastContext.Provider>;
