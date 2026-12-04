@@ -5,6 +5,7 @@ import CommandPalette from './components/CommandPalette.jsx';
 import ProjectBriefForm from './components/ProjectBriefForm.jsx';
 import { submitRiverWaysEnquiry } from './integrations/submitRiverWaysEnquiry.js';
 import DigitalGrowthRoadmap from './components/DigitalGrowthRoadmap.jsx';
+import ServicesReel from './components/ServicesReel.jsx';
 import DeosStack from './components/DeosStack.jsx';
 import { featureFlags } from './config/featureFlags.js';
 import { ScrollGallery } from './portfolio/components/index.js';
@@ -338,36 +339,7 @@ export default function App() {
               <div><Eyebrow>What we do</Eyebrow><h2>Connected capabilities.<br /><em>One direction.</em></h2></div>
               <p>Start with the problem in front of you. We shape the work to connect with the bigger picture.</p>
             </div>
-            <div className="service-feature-grid">
-              {services.filter((service) => service.kind === 'featured').map((service) => {
-                const Icon = service.icon;
-                return (
-                  <article className="service-feature" key={service.number}>
-                    <div className="service-image-wrap"><img src={service.image} srcSet={service.image.replace("w=1100", "w=520") + " 520w, " + service.image.replace("w=1100", "w=800") + " 800w, " + service.image + " 1100w"} sizes="(max-width: 600px) 100vw, (max-width: 1120px) 50vw, 33vw" alt={service.imageAlt} loading="lazy" decoding="async" /><span className="service-image-index">{service.number} / CAPABILITY</span></div>
-                    <div className="service-feature-copy">
-                      <div className="service-icon"><Icon size={20} strokeWidth={1.7} /></div>
-                      <h3>{service.title}</h3><p>{service.description}</p>
-                      <div className="service-tags">{service.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                      <a className="service-link" href="#contact">Discuss this capability <ArrowUpRight size={16} /></a>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-            <div className="service-compact-grid">
-              {services.filter((service) => service.kind === 'compact').map((service) => {
-                const Icon = service.icon;
-                return (
-                  <article className="service-compact" key={service.number}>
-                    <span className="service-compact-number">{service.number}</span>
-                    <div className="service-compact-icon"><Icon size={19} /></div>
-                    <h3>{service.title}</h3><p>{service.description}</p>
-                    <div className="service-tags">{service.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                    <a className="service-link" href="#contact">Explore <ArrowUpRight size={15} /></a>
-                  </article>
-                );
-              })}
-            </div>
+            <ServicesReel items={services} />
           </div>
         </section>
 
