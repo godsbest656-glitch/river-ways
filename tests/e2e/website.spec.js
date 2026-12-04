@@ -47,8 +47,8 @@ test("service reel navigates seven capabilities with focus-pull state", async ({
 
 test("all seven core capabilities and the creative studies are represented", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#services .service-feature")).toHaveCount(3);
-  await expect(page.locator("#services .service-compact")).toHaveCount(4);
+  await expect(page.locator("#services .rw-service-slide")).toHaveCount(7);
+  await expect(page.locator("#services")).toContainText("Demand Intelligence");
   await expect(page.locator("#studio .rw-project-card")).toHaveCount(3);
   await expect(page.locator("#studio")).toContainText("Illustrative capability studies");
 });
