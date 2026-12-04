@@ -4,5 +4,7 @@ import App from './App.jsx';
 import './styles.css';
 import './prompted-experience.css';
 import './liquid-current.css';
+import './styles/river-ways-interactions.css';
+import { ToastProvider } from './components/ToastProvider.jsx';
 
-createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>);
+createRoot(document.getElementById('root')).render(<React.StrictMode><ToastProvider><App /></ToastProvider></React.StrictMode>);
