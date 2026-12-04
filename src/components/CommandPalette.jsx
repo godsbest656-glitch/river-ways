@@ -154,7 +154,7 @@ export default function CommandPalette({ items = DEFAULT_ITEMS, onStartProject, 
             lastGroup = groupName || lastGroup;
             return <React.Fragment key={item.label}>
               {heading && <div className="rw-palette-group">{groupName}</div>}
-              <button ref={(node) => { rowsRef.current[index] = node; }} type="button" className={active === index ? 'rw-palette-row is-active' : 'rw-palette-row'} aria-label={item.label} data-palette-handoff={item.action === 'project' ? 'true' : undefined} onMouseEnter={() => setActive(index)} onClick={() => run(item)}>
+              <button ref={(node) => { rowsRef.current[index] = node; }} type="button" className={active === index ? 'rw-palette-row is-active' : 'rw-palette-row'} aria-label={item.hint ? item.label + ', ' + item.hint : item.label} data-palette-handoff={item.action === 'project' ? 'true' : undefined} onMouseEnter={() => setActive(index)} onClick={() => run(item)}>
                 <span className="rw-palette-row-icon" aria-hidden="true">{item.action === 'project' ? '✳' : '↗'}</span>
                 <span>{highlightLabel(item.label, query)}{item.hint && <small>{item.hint}</small>}</span>
                 {item.action === 'project' && <kbd>↵</kbd>}
