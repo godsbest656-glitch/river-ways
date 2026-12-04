@@ -32,7 +32,7 @@
 
 /* Toasts */
 .rw-toast-stack {position:fixed;z-index:1250;right:18px;bottom:18px;width:min(380px,calc(100vw - 36px));display:grid;gap:8px;pointer-events:none}
-.rw-toast {position:relative;display:flex;align-items:center;gap:10px;overflow:hidden;padding:13px 12px;border:1px solid var(--rw-line);border-radius:9px;background:var(--rw-deep);color:var(--rw-paper);box-shadow:0 12px 35px rgba(0,0,0,.25);pointer-events:auto;animation:rw-toast-in .32s ease-out both}
+.rw-toast {position:relative;display:flex;align-items:center;gap:10px;overflow:hidden;padding:13px 12px;border:1px solid var(--rw-line);border-radius:9px;background:var(--rw-deep);color:var(--rw-paper);box-shadow:0 12px 35px rgba(0,0,0,.25);pointer-events:auto;animation:rw-toast-in .32s cubic-bezier(.34,1.56,.64,1) both}
 .rw-toast-mark {width:25px;height:25px;flex:0 0 25px;display:grid;place-items:center;border-radius:50%;background:color-mix(in srgb,var(--rw-accent) 17%,transparent);color:var(--rw-accent)}
 .rw-toast-copy {min-width:0;display:grid;gap:3px;flex:1;font:12px/1.45 'Manrope',sans-serif}
 .rw-toast-copy span {color:color-mix(in srgb,var(--rw-paper) 62%,transparent);font-size:10px}
@@ -49,7 +49,7 @@
 .rw-form-intro p {margin:0;color:#5f6265;font:13px/1.6 'Manrope',sans-serif}
 .rw-form-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .rw-field {position:relative;min-width:0;display:grid;gap:7px;color:#313b46;font:600 11px 'Manrope',sans-serif}
-.rw-field>span i,.rw-choice-field legend i {margin-left:5px;color:#82878b;font-style:normal;font-weight:400}
+.rw-field>span i,.rw-choice-field legend i {margin-left:5px;color:var(--rw-muted);font-style:normal;font-weight:400}
 .rw-field input,.rw-field textarea {width:100%;min-width:0;padding:12px 13px;border:1px solid #d4d2cc;border-radius:4px;background:#fff;color:#17202b;font:400 13px/1.5 'Manrope',sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
 .rw-field input:focus,.rw-field textarea:focus {border-color:var(--blue, #168bb7);box-shadow:0 0 0 3px rgba(216,179,106,.2)}
 .rw-field [aria-invalid=true] {border-color:#b84d3d;box-shadow:0 0 0 3px rgba(184,77,61,.12)}
@@ -62,14 +62,14 @@
 .rw-chip-list,.rw-segment-list {display:flex;flex-wrap:wrap;gap:7px}
 .rw-choice-chip,.rw-segment-list button {padding:8px 10px;border:1px solid #d4d2cc;border-radius:999px;background:#fff;color:#3c4650;font:500 10px/1.3 'Manrope',sans-serif;cursor:pointer;transition:background .18s,border-color .18s,color .18s}
 .rw-choice-chip.is-selected,.rw-segment-list button.is-selected {border-color:var(--blue, #168bb7);background:var(--deep, #06243a);color:var(--paper, #f5fbfd)}
-.rw-character-count {justify-self:end;color:#85898c;font:10px 'Manrope',sans-serif}
+.rw-character-count {justify-self:end;color:var(--rw-muted);font:10px 'Manrope',sans-serif}
 .rw-form-status {margin:0;padding:10px 12px;border-radius:5px;font:12px/1.5 'Manrope',sans-serif}
 .rw-form-status.is-error {background:#f9e8e4}
 .rw-form-status.is-success {background:#e5f1e9;color:#245b3a}
 .rw-submit-button {display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 17px;border:0;border-radius:3px;background:var(--deep, #06243a);color:var(--paper, #f5fbfd);font:600 11px 'Manrope',sans-serif;cursor:pointer;transition:background .2s,transform .2s}
 .rw-submit-button:hover:not(:disabled) {background:var(--deep-2, #092f49);transform:translateY(-1px)}
 .rw-submit-button:disabled {cursor:wait;opacity:.7}
-.rw-form-footnote {margin:0;color:#73777b;font:10px/1.6 'Manrope',sans-serif}
+.rw-form-footnote {margin:0;color:var(--rw-muted);font:10px/1.6 'Manrope',sans-serif}
 .rw-form-footnote a {color:inherit;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:760px) {
   .rw-palette-trigger {padding:8px 10px;font-size:9px}
