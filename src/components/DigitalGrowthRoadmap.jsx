@@ -19,7 +19,10 @@ export default function DigitalGrowthRoadmap() {
     const length = pathRef.current?.getTotalLength?.();
     if (length) setPathLength(length);
     const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (reduced || !('IntersectionObserver' in window)) return undefined;
+    if (reduced || !('IntersectionObserver' in window)) {
+      setActive(GATES.length - 1);
+      return undefined;
+    }
 
     const observer = new IntersectionObserver((entries) => {
       const visible = entries
