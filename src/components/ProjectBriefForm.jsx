@@ -36,7 +36,7 @@ function suggestEmail(value) {
 export default function ProjectBriefForm({ onSubmit, initialMessage = '', onSuccess }) {
   const { notify } = useToasts();
   const [values, setValues] = useState({
-    name: '', email: '', company: '', message: initialMessage,
+    name: '', email: '', company: '', message: initialMessage, website: '',
     timeline: TIMELINES[1], budget: BUDGETS[1]
   });
   const [services, setServices] = useState(['Demand strategy']);
