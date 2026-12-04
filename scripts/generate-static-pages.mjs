@@ -182,17 +182,18 @@ const truthLabels = { delivered: "Delivered", illustrative: "Illustrative", "not
 
 function projectCard(project) {
   const cover = project.media.cover;
+  const serviceLabels = (project.services || []).map(getServiceLabel).filter(Boolean);
+  const year = project.publishedAt ? String(new Date(project.publishedAt).getFullYear()) : "—";
   const categoryTokens = (project.categories || []).join(" ");
   const serviceTokens = (project.services || []).join(" ");
-  const serviceLabels = (project.services || []).map(getServiceLabel).filter(Boolean);
-  return '<article class="rw-project-card" data-project-card data-project-id="' + escapeHtml(project.id) + '" data-categories="' + escapeHtml(categoryTokens) + '" data-services="' + escapeHtml(serviceTokens) + '" data-type="' + escapeHtml(project.type) + '">' +
-    '<a class="rw-project-card-link" href="/work/' + escapeHtml(project.slug) + '/">' +
-    '<div class="rw-project-card-media"><img src="' + escapeHtml(cover.src) + '" alt="' + escapeHtml(cover.alt) + '" width="' + cover.width + '" height="' + cover.height + '" loading="lazy" decoding="async"></div>' +
-    '<div class="rw-project-card-body"><div class="rw-project-badges"><span class="rw-project-badge">' + escapeHtml(project.typeLabel) + '</span><span class="rw-project-badge rw-project-truth">' + escapeHtml(truthLabels[project.deliveryTruth] || "Project") + "</span></div>" +
-    "<h3>" + escapeHtml(project.title) + '</h3><p class="rw-project-card-summary">' + escapeHtml(project.summary) + "</p>" +
-    (serviceLabels.length ? '<div class="rw-project-detail-meta">' + serviceLabels.map((label) => "<span>" + escapeHtml(label) + "</span>").join("") + "</div>" : "") +
-    (project.disclaimer ? '<p class="rw-project-disclaimer">' + escapeHtml(project.disclaimer) + "</p>" : "") +
-    '<span class="rw-project-link-label">Explore this project <span aria-hidden="true">↗</span></span></div></a></article>';
+  return '<article class="rw-work-row" data-project-card data-project-id="' + escapeHtml(project.id) + '" data-categories="' + escapeHtml(categoryTokens) + '" data-services="' + escapeHtml(serviceTokens) + '" data-type="' + escapeHtml(project.type) + '" data-preview-image="' + escapeHtml(cover.src) + '" data-preview-alt="' + escapeHtml(cover.alt) + '">' +
+    '<a class="rw-work-row-link" href="/work/' + escapeHtml(project.slug) + '/">' +
+    '<span class="rw-work-number"><span class="rw-sr-only">Project number </span>' + String(project.order || 0).padStart(2, "0") + '</span>' +
+    '<span class="rw-work-name"><strong>' + escapeHtml(project.title) + '</strong><small>' + escapeHtml(project.typeLabel) + '</small></span>' +
+    '<span class="rw-work-service"><span class="rw-sr-only">Service: </span>' + escapeHtml(serviceLabels.join(" · ") || "—") + '</span>' +
+    '<span class="rw-work-year"><span class="rw-sr-only">' + (project.publishedAt ? "Year " : "Year not specified ") + '</span>' + (project.publishedAt ? year : '<span aria-hidden="true">—</span>') + '</span>' +
+    '<span class="rw-work-arrow" aria-hidden="true">↗</span>' +
+    '</a></article>';
 }
 
 const usedCategories = CATEGORIES.filter((category) => projects.some((project) => project.categories.includes(category.id)));
@@ -227,7 +228,7 @@ const groupMarkup = projectGroups.map((group) => {
 const workContent =
   hero("River Ways / Work", "A catalogue of thinking,<br><em>made visible.</em>", "Explore the systems, studies and demonstrations that show how River Ways connects creative direction, digital experience and demand engineering.") +
   '<section class="rw-page-section"><div class="rw-wrap" data-work-index><div class="rw-work-intro"><div><p class="rw-section-kicker">The collection</p><h2>Know what you are looking at.</h2></div><p>This collection currently contains illustrative capability studies and River Ways-owned demonstrations. No commissioned client case studies or verified client outcomes are being claimed here.</p></div>' +
-  filterMarkup + groupMarkup + "</div></section>" +
+  filterMarkup + '<div class="rw-work-columns" aria-hidden="true"><span>No.</span><span>Project</span><span>Service</span><span>Year</span><span></span></div>' + groupMarkup + "</div></section>" +
   ctaBand("Have a challenge worth shaping?", "Tell us what is changing in your business and what a useful outcome would look like.");
 
 function projectDetailContent(project) {

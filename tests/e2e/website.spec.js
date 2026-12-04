@@ -23,12 +23,57 @@ test("homepage explains the proposition and exposes clear routes", async ({ page
   }
 });
 
+
+test("command palette opens by keyboard and prefills the project brief", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Control+k");
+  const dialog = page.getByRole("dialog", { name: "River Ways navigation" });
+  await expect(dialog).toBeVisible();
+  await page.getByRole("textbox", { name: "Search River Ways" }).fill("project");
+  await expect(page.locator(".rw-palette-results")).toContainText("Add this to project brief");
+  const handoff = page.locator("[data-palette-handoff=\"true\"]");
+  await expect(handoff).toHaveAttribute("aria-label", "Add this to project brief, Prefill your enquiry with this search");
+  await handoff.click();
+  await expect(page.locator(".rw-project-form textarea")).toHaveValue("project");
+  await expect(page.locator(".rw-project-form input[autocomplete=\"name\"]")).toBeFocused();
+});
+
+test("service reel navigates seven capabilities with focus-pull state", async ({ page }) => {
+  await page.goto("/");
+  const reel = page.getByRole("region", { name: "River Ways service capabilities" });
+  await expect(reel.locator(".rw-service-slide")).toHaveCount(7);
+  await expect(reel.locator(".rw-service-slide.is-active")).toContainText("Creative Demand Engineering");
+  await reel.getByRole("button", { name: "Next capability" }).click();
+  await expect(reel.locator(".rw-services-reel-count")).toContainText("02");
+  await expect(reel.locator(".rw-service-slide.is-active")).toContainText("Websites & Digital Experiences");
+});
+
 test("all seven core capabilities and the creative studies are represented", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#services .service-feature")).toHaveCount(3);
-  await expect(page.locator("#services .service-compact")).toHaveCount(4);
+  await expect(page.locator("#services .rw-service-slide")).toHaveCount(7);
+  await expect(page.locator("#services")).toContainText("Demand Intelligence");
   await expect(page.locator("#studio .rw-project-card")).toHaveCount(3);
   await expect(page.locator("#studio")).toContainText("Illustrative capability studies");
+});
+
+test("Digital Growth Roadmap exposes six keyboard-selectable gates", async ({ page }) => {
+  await page.goto("/");
+  const roadmap = page.locator("#roadmap");
+  await expect(roadmap).toBeVisible();
+  await expect(roadmap.locator(".rw-roadmap-step")).toHaveCount(6);
+  await expect(roadmap).toContainText("G0");
+  await expect(roadmap).toContainText("G5");
+  await roadmap.locator('[data-roadmap-index="4"]').focus();
+  await expect(roadmap.locator(".rw-roadmap-current-copy")).toContainText("Build");
+  await expect(roadmap.locator('[data-roadmap-index="4"]')).toHaveAttribute("aria-current", "step");
+});
+
+test("Digital Growth Roadmap presents a static final state with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await expect(page.locator("#roadmap .rw-roadmap-current-copy")).toContainText("Release");
+  await expect(page.locator("#roadmap .rw-roadmap-step")).toHaveCount(6);
+  await expect(page.locator("#deos")).toHaveCount(0);
 });
 
 test("Demand Intelligence workflow controls update the selected step", async ({ page }) => {
@@ -89,6 +134,38 @@ test("all public content routes return their own documents", async ({ page }) =>
   }
 });
 
+test("Work index uses the accessible floating-preview list on desktop", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === "chromium-mobile", "Hover preview requires a fine pointer");
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/work/");
+  await expect(page.locator(".rw-work-columns")).toBeVisible();
+  const firstRow = page.locator("[data-project-card]").first();
+  await expect(firstRow.locator(".rw-work-row-link")).toBeVisible();
+  await firstRow.hover();
+  await expect(page.locator(".rw-work-preview.is-visible")).toBeVisible();
+  await expect(firstRow).toHaveClass(/is-active/);
+  await expect(page.locator(".rw-work-row.is-active")).toHaveCount(1);
+});
+
+test("Work index preview is keyboard-accessible and absent on touch layouts", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/work/");
+  const firstLink = page.locator("[data-project-card] a").first();
+  await firstLink.focus();
+  await expect(page.locator(".rw-work-preview.is-visible.is-keyboard")).toBeVisible();
+  await expect(firstLink).toHaveAttribute("href", /\/work\//);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await expect(page.locator(".rw-work-columns")).toBeVisible();
+  await expect(page.locator(".rw-work-preview")).toBeHidden();
+  const dimensions = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    content: document.documentElement.scrollWidth
+  }));
+  expect(dimensions.content).toBeLessThanOrEqual(dimensions.viewport);
+});
+
 test("work filters narrow the visible portfolio without hiding the whole collection", async ({ page }) => {
   await page.goto("/work/");
   const cards = page.locator("[data-project-card]:visible");
@@ -102,9 +179,22 @@ test("work filters narrow the visible portfolio without hiding the whole collect
 
 test("invalid enquiry input is explained without a network request", async ({ page }) => {
   await page.goto("/#contact");
-  await page.getByRole("button", { name: /Send my enquiry/i }).click();
-  await expect(page.getByRole("alert")).toContainText("Add your name and a valid email address");
+  await page.getByRole("button", { name: /Send project enquiry/i }).click();
+  await expect(page.getByRole("alert")).toContainText("Add your name.");
   await expect(page).toHaveURL(/#contact$/);
+});
+
+test("project brief offers a one-tap email correction and selectable service chips", async ({ page }) => {
+  await page.goto("/#contact");
+  const email = page.getByLabel("Work email");
+  await email.fill("hello@gmai.com");
+  const correction = page.getByRole("button", { name: "Use hello@gmail.com" });
+  await expect(correction).toBeVisible();
+  await correction.click();
+  await expect(email).toHaveValue("hello@gmail.com");
+  const websiteService = page.getByRole("button", { name: "Website & CRO" });
+  await websiteService.click();
+  await expect(websiteService).toHaveAttribute("aria-pressed", "true");
 });
 
 test("saved-but-unnotified enquiry response is described honestly", async ({ page }) => {
@@ -123,9 +213,9 @@ test("saved-but-unnotified enquiry response is described honestly", async ({ pag
   await page.goto("/#contact");
   await page.getByLabel("Your name").fill("Preview Test");
   await page.getByLabel("Work email").fill("preview@example.com");
-  await page.getByRole("button", { name: /Send my enquiry/i }).click();
-  await expect(page.getByRole("status")).toContainText("safely recorded");
-  await expect(page.getByRole("status")).toContainText("preview-reference-001");
+  await page.getByRole("button", { name: /Send project enquiry/i }).click();
+  await expect(page.locator(".rw-form-status.is-success")).toContainText("safely recorded");
+  await expect(page.locator(".rw-form-status.is-success")).toContainText("preview-reference-001");
 });
 
 test("Growth Diagnostic carries only approved journey and attribution context into the enquiry", async ({ page }) => {
@@ -162,7 +252,7 @@ test("Growth Diagnostic carries only approved journey and attribution context in
 
   await page.getByLabel("Your name").fill("Attribution QA");
   await page.getByLabel("Work email").fill("attribution-test@example.com");
-  await page.getByRole("button", { name: /Send my enquiry/i }).click();
+  await page.getByRole("button", { name: /Send project enquiry/i }).click();
   await expect.poll(() => submittedPayload).toBeTruthy();
   expect(submittedPayload.source).toBe("campaign");
   expect(submittedPayload.landingPage).toBe("/growth-diagnostic/");
@@ -173,6 +263,7 @@ test("Growth Diagnostic carries only approved journey and attribution context in
   expect(submittedPayload.utmTerm).toBe("demand-engineering");
   expect(submittedPayload.journey).toBe("growth-diagnostic");
   expect(submittedPayload.engagement).toBe("diagnostic");
+  expect(submittedPayload.website).toBe("");
   expect(submittedPayload.answers).toBeUndefined();
   expect(submittedPayload.score).toBeUndefined();
 });

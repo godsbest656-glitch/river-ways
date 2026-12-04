@@ -1,6 +1,13 @@
 import React, { lazy, Suspense, useEffect, useState } from 'react';
  
 import { createProjectSource, projectRecords } from './portfolio/index.js';
+import CommandPalette from './components/CommandPalette.jsx';
+import ProjectBriefForm from './components/ProjectBriefForm.jsx';
+import { submitRiverWaysEnquiry } from './integrations/submitRiverWaysEnquiry.js';
+import DigitalGrowthRoadmap from './components/DigitalGrowthRoadmap.jsx';
+import ServicesReel from './components/ServicesReel.jsx';
+import DeosStack from './components/DeosStack.jsx';
+import { featureFlags } from './config/featureFlags.js';
 import { ScrollGallery } from './portfolio/components/index.js';
 import { DeferredLiquidGlassStage, DeferredGlassCard } from './components/DeferredLiquidGlass.jsx';
 import {
@@ -154,16 +161,21 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeCurrent, setActiveCurrent] = useState(1);
   const [activeStep, setActiveStep] = useState(0);
-  const [form, setForm] = useState({
-    name: '', email: '', company: '', goal: 'Generate more qualified demand',
-    details: '', website: ''
-  });
-  const [formError, setFormError] = useState('');
-  const [formSuccess, setFormSuccess] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const updateForm = (event) => setForm((previous) => ({ ...previous, [event.target.name]: event.target.value }));
+  const [projectMessage, setProjectMessage] = useState('');
+  const [projectBriefFocusRequest, setProjectBriefFocusRequest] = useState(0);
   const closeMenu = () => setMenuOpen(false);
+
+  const startProject = (message = '') => {
+    setProjectMessage(message);
+    setProjectBriefFocusRequest((current) => current + 1);
+    closeMenu();
+    document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  useEffect(() => {
+    if (!projectBriefFocusRequest) return;
+    document.querySelector('.rw-project-form input[autocomplete="name"]')?.focus({ preventScroll: true });
+  }, [projectBriefFocusRequest]);
 
   useEffect(() => {
     const elements = document.querySelectorAll('[data-reveal]');
@@ -212,53 +224,6 @@ export default function App() {
     });
   }
 
-  async function submitBrief(event) {
-    event.preventDefault();
-    if (isSubmitting) return;
-    setFormError('');
-    setFormSuccess('');
-
-    if (!form.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
-      setFormError('Add your name and a valid email address to continue.');
-      return;
-    }
-
-    setIsSubmitting(true);
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const hasCampaignTags = ['utm_source', 'utm_medium', 'utm_campaign'].some((key) => params.has(key));
-      const attribution = {
-        source: hasCampaignTags ? 'campaign' : (document.referrer ? 'referral' : 'website'),
-        landingPage: params.get('landing_page') || window.location.pathname,
-        referrer: document.referrer || '',
-        utmSource: params.get('utm_source') || '',
-        utmMedium: params.get('utm_medium') || '',
-        utmCampaign: params.get('utm_campaign') || '',
-        utmContent: params.get('utm_content') || '',
-        utmTerm: params.get('utm_term') || '',
-        journey: params.get('journey') || '',
-        engagement: params.get('engagement') || ''
-      };
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ ...form, ...attribution })
-      });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok || !result.ok) {
-        setFormError(result.message || result.error || 'We could not send your brief right now. Please email akinsify0511@gmail.com.');
-        return;
-      }
-      const successMessage = result.message || 'Thank you. Your enquiry has been received.';
-      setFormSuccess(result.reference ? `${successMessage} Reference: ${result.reference}` : successMessage);
-      setForm({ name: '', email: '', company: '', goal: 'Generate more qualified demand', details: '', website: '' });
-    } catch {
-      setFormError('We could not connect to the enquiry service. Please email akinsify0511@gmail.com.');
-    } finally {
-      setIsSubmitting(false);
-    }
-  }
-
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
@@ -276,6 +241,7 @@ export default function App() {
             <a href="/about/" onClick={closeMenu}>About</a>
             <a className="nav-cta" href="#contact" onClick={closeMenu}>Start a conversation <ArrowUpRight size={15} /></a>
           </nav>
+          <CommandPalette onStartProject={startProject} />
         </div>
       </header>
 
@@ -379,36 +345,7 @@ export default function App() {
               <div><Eyebrow>What we do</Eyebrow><h2>Connected capabilities.<br /><em>One direction.</em></h2></div>
               <p>Start with the problem in front of you. We shape the work to connect with the bigger picture.</p>
             </div>
-            <div className="service-feature-grid">
-              {services.filter((service) => service.kind === 'featured').map((service) => {
-                const Icon = service.icon;
-                return (
-                  <article className="service-feature" key={service.number}>
-                    <div className="service-image-wrap"><img src={service.image} srcSet={service.image.replace("w=1100", "w=520") + " 520w, " + service.image.replace("w=1100", "w=800") + " 800w, " + service.image + " 1100w"} sizes="(max-width: 600px) 100vw, (max-width: 1120px) 50vw, 33vw" alt={service.imageAlt} loading="lazy" decoding="async" /><span className="service-image-index">{service.number} / CAPABILITY</span></div>
-                    <div className="service-feature-copy">
-                      <div className="service-icon"><Icon size={20} strokeWidth={1.7} /></div>
-                      <h3>{service.title}</h3><p>{service.description}</p>
-                      <div className="service-tags">{service.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                      <a className="service-link" href="#contact">Discuss this capability <ArrowUpRight size={16} /></a>
-                    </div>
-                  </article>
-                );
-              })}
-            </div>
-            <div className="service-compact-grid">
-              {services.filter((service) => service.kind === 'compact').map((service) => {
-                const Icon = service.icon;
-                return (
-                  <article className="service-compact" key={service.number}>
-                    <span className="service-compact-number">{service.number}</span>
-                    <div className="service-compact-icon"><Icon size={19} /></div>
-                    <h3>{service.title}</h3><p>{service.description}</p>
-                    <div className="service-tags">{service.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-                    <a className="service-link" href="#contact">Explore <ArrowUpRight size={15} /></a>
-                  </article>
-                );
-              })}
-            </div>
+            <ServicesReel items={services} />
           </div>
         </section>
 
@@ -519,6 +456,9 @@ export default function App() {
           </div>
         </section>
 
+        {featureFlags.deosStack ? <DeosStack /> : null}
+        <DigitalGrowthRoadmap />
+
         <section className="section principles-section reveal-section" id="principles" data-reveal>
           <div className="container principles-layout">
             <div className="principles-heading">
@@ -565,30 +505,10 @@ export default function App() {
               </div>
               <a className="contact-email" href="mailto:akinsify0511@gmail.com">Prefer email? Write to River Ways <ArrowUpRight size={15} /></a>
             </div>
-            <form className="contact-form" onSubmit={submitBrief} noValidate>
-              <div className="form-heading"><span>YOUR PROJECT BRIEF</span><span>01 / 01</span></div>
-              <label className="honeypot-field" aria-hidden="true">Leave this field empty<input name="website" tabIndex={-1} autoComplete="off" value={form.website} onChange={updateForm} /></label>
-              <div className="form-row">
-                <label>Your name<input name="name" autoComplete="name" value={form.name} onChange={updateForm} placeholder="Name" required /></label>
-                <label>Work email<input name="email" type="email" autoComplete="email" value={form.email} onChange={updateForm} placeholder="you@company.com" required /></label>
-              </div>
-              <label>Company or brand<input name="company" autoComplete="organization" value={form.company} onChange={updateForm} placeholder="Your business" /></label>
-              <label>What do you want to improve?
-                <select name="goal" value={form.goal} onChange={updateForm}>
-                  <option>Generate more qualified demand</option>
-                  <option>Improve search and AI visibility</option>
-                  <option>Increase website conversion</option>
-                  <option>Build a Demand Intelligence system</option>
-                  <option>Connect marketing and measurement</option>
-                  <option>Something else</option>
-                </select>
-              </label>
-              <label>Anything we should know? <span className="optional">(optional)</span><textarea name="details" value={form.details} onChange={updateForm} rows="4" placeholder="Share a little context about the challenge or opportunity." /></label>
-              {formError ? <p className="form-error" role="alert">{formError}</p> : null}
-              {formSuccess ? <p className="form-success" role="status">{formSuccess}</p> : null}
-              <button className="button button-primary form-submit" type="submit" disabled={isSubmitting}>{isSubmitting ? 'Sending your brief…' : 'Send my enquiry'} <ArrowRight size={17} /></button>
-              <p className="form-note">Your brief is sent securely to River Ways. Please do not include passwords, payment details or other sensitive information. See our <a href="/privacy/">privacy notice</a>.</p>
-            </form>
+            <ProjectBriefForm
+              onSubmit={submitRiverWaysEnquiry}
+              initialMessage={projectMessage}
+            />
           </div>
         </section>
       </main>
