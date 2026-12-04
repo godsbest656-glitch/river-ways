@@ -136,8 +136,8 @@ test("saved-but-unnotified enquiry response is described honestly", async ({ pag
   await page.getByLabel("Your name").fill("Preview Test");
   await page.getByLabel("Work email").fill("preview@example.com");
   await page.getByRole("button", { name: /Send project enquiry/i }).click();
-  await expect(page.getByRole("status")).toContainText("safely recorded");
-  await expect(page.getByRole("status")).toContainText("preview-reference-001");
+  await expect(page.locator(".rw-form-status.is-success")).toContainText("safely recorded");
+  await expect(page.locator(".rw-form-status.is-success")).toContainText("preview-reference-001");
 });
 
 test("Growth Diagnostic carries only approved journey and attribution context into the enquiry", async ({ page }) => {
