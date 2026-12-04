@@ -6,13 +6,31 @@ const TIMELINES = ['As soon as possible', 'Within 30 days', '1–3 months', 'Exp
 const BUDGETS = ['Under ₦500k', '₦500k–₦2m', '₦2m–₦5m', '₦5m+', 'Let’s scope it'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+function editDistance(left, right) {
+  const row = Array.from({ length: right.length + 1 }, (_, index) => index);
+  for (let i = 1; i <= left.length; i += 1) {
+    let diagonal = row[0];
+    row[0] = i;
+    for (let j = 1; j <= right.length; j += 1) {
+      const above = row[j];
+      row[j] = Math.min(row[j] + 1, row[j - 1] + 1, diagonal + (left[i - 1] === right[j - 1] ? 0 : 1));
+      diagonal = above;
+    }
+  }
+  return row[right.length];
+}
+
 function suggestEmail(value) {
-  const match = value.trim().match(/^([^@\s]+)@([^@\s]+)$/);
+  const match = value.trim().match(/^([^@\\s]+)@([^@\\s]+)$/);
   if (!match) return '';
   const known = ['gmail.com', 'outlook.com', 'yahoo.com'];
   const domain = match[2].toLowerCase();
-  const candidate = known.find((item) => item.startsWith(domain) || domain.startsWith(item.split('.')[0]));
-  return candidate && candidate !== domain ? match[1] + '@' + candidate : '';
+  const candidate = known
+    .map((item) => ({ item, distance: editDistance(domain, item) }))
+    .sort((a, b) => a.distance - b.distance)[0];
+  return candidate && candidate.distance > 0 && candidate.distance <= 2
+    ? match[1] + '@' + candidate.item
+    : '';
 }
 
 export default function ProjectBriefForm({ onSubmit, initialMessage = '', onSuccess }) {
