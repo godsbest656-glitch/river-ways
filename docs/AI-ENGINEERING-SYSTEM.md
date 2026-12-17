@@ -1,88 +1,129 @@
-# River Ways AI Engineering System
+# River Ways AI Production and Learning Platform
 
-## Purpose
+## Product mandate
 
-Create a controlled engineering system in which specialist agents can contribute to the River Ways website while task scope, quality, security and release authority remain explicit.
+Build one controlled operating platform with two commercial outputs:
 
-This implementation is informed by the learning patterns in [AI Engineering from Scratch](https://github.com/rohitg00/ai-engineering-from-scratch): build small mechanisms, test failure cases, inspect traces and retain reusable artifacts. It does not import the course repository or add a model-provider dependency.
+1. **AI production operations** — research, plan, design, engineer, test, evaluate and maintain digital products and client work.
+2. **Course business** — turn validated expertise and repeatable workflows into paid learning products that can be authored, reviewed, published, sold, delivered and improved.
 
-## Operating model
+This is a product architecture and staged implementation. Do not describe a capability as operational until its runtime, persistence, UI, security controls and end-to-end tests exist.
 
-1. Owner defines priorities, approves sensitive operations and controls production release.
-2. Orchestrator converts a request into validated task contracts.
-3. Specialist agents receive only their task contract and scoped tools.
-4. The policy firewall checks every read/write/action request.
-5. Trace events record task lifecycle, tool calls, file changes, evaluations and errors.
-6. Independent evaluators run build, browser, accessibility, performance, API and repository-specific checks.
-7. A task is complete only when its acceptance criteria have evidence.
+## Product surfaces
 
-## Task contract
+### 1. Operations control room
+- Workspaces for River Ways internal work and separately permissioned client projects.
+- Request intake, task decomposition, priorities, owners, due dates and dependency graphs.
+- Agent registry with role, capabilities, allowed tools, model configuration and budget limits.
+- Run queue with pause, resume, cancel, retry and escalation.
+- Live task timeline, traces, artifacts, diffs, evaluations and cost accounting.
+- Human approval inbox for sensitive writes, external publishing, spending and releases.
+- Operational dashboard for throughput, failure rates, quality, latency and spend.
 
-Each task must include:
-- `id`: stable lowercase slug.
-- `objective`: observable outcome.
-- `scope.paths`: repository-relative allowed paths.
-- `acceptance`: testable conditions.
-- `risk`: low, medium, high or critical.
-- Optional `stop_conditions`: reasons to stop and request owner input.
+### 2. Agent production runtime
+- Orchestrator turns goals into validated task contracts and dependency plans.
+- Specialist roles: researcher, strategist, curriculum designer, instructional designer, writer, designer, frontend engineer, backend engineer, SEO specialist, CRO analyst, QA evaluator and release reviewer.
+- Provider-neutral model adapters; no provider lock-in in the domain layer.
+- Tool gateway validates identity, task scope, action policy, budgets and approvals before every tool call.
+- Sandboxed execution; no unrestricted shell, direct credential exposure or implicit production access.
+- Durable task state, checkpoints, retries, idempotency, cancellation and recovery.
+- Trace every prompt reference, tool call, artifact, decision, test result and approval without storing secrets or unnecessary personal data.
 
-Example:
+### 3. Course factory
+A course is a versioned product, not a long generated document.
 
-```json
-{
-  "id": "improve-service-page",
-  "objective": "Improve service page clarity and enquiry conversion",
-  "scope": { "paths": ["src/", "tests/"] },
-  "acceptance": ["Production build passes", "Mobile enquiry journey passes"],
-  "risk": "medium",
-  "stop_conditions": ["Required copy or pricing decision is unknown"]
-}
-```
+**Course lifecycle**
+1. Market and learner research; identify a specific audience, problem and purchase outcome.
+2. Positioning, promise, prerequisites and learning outcomes.
+3. Curriculum map, module sequence and lesson plans.
+4. Lesson production: teaching text, video scripts, slide outlines, demonstrations, exercises, quizzes, projects and downloadable resources.
+5. Instructional review: alignment, progression, clarity, workload and assessment quality.
+6. Subject-matter and factual review; source and rights checks for third-party materials.
+7. Production: video/audio assets, captions, transcripts, graphics, workbooks and accessible exports.
+8. Packaging: course landing page, preview lesson, instructor profile, FAQs, pricing and terms.
+9. Publication approval and versioned release.
+10. Learner feedback, completion, assessment outcomes, refunds and revenue analysis feed the next revision.
 
-## Permission model
+**Required course assets**
+- Course brief and learner persona.
+- Positioning statement and measurable outcomes.
+- Curriculum map and lesson plans.
+- Authored lesson content and/or production-ready video scripts.
+- Slide outlines, practical exercises, quizzes with answer keys and scoring rubrics.
+- Capstone/project brief and evaluation rubric.
+- Resource/download list with rights and provenance.
+- Instructor identity and relevant credentials.
+- Accessibility assets: captions, transcripts, alt text and readable documents.
+- Landing page copy, preview, FAQs and learner support information.
 
-- Reads and writes are limited to the task's declared path scope.
-- Unknown actions are denied.
-- External writes, destructive actions and secret access require owner approval.
-- Production deployment is denied to agents. It remains a separate owner-controlled release action.
-- Approval receipts are bound to the exact action, target and payload, expire, and can be consumed once.
-- The initial implementation is a policy primitive, not an operating-system sandbox. A future runtime must enforce it at every tool boundary; agents must not receive raw credentials or unrestricted shell access.
+### 4. Course commerce and learner experience
+- Public course catalogue and course detail pages.
+- Pricing models: one-time, subscription and cohort; currency-aware price records.
+- Checkout and payment-provider adapter, with verified payment webhooks and idempotency.
+- Enrolment, learner identity, access entitlements and refund/revocation workflow.
+- Learner dashboard, lesson player, progress tracking, bookmarks and downloadable materials.
+- Assessments, submissions, feedback and completion criteria.
+- Certificates with verifiable identifiers where enabled.
+- Transactional email and learner support.
+- Revenue, conversion, refund, completion and cohort analytics.
 
-## Trace model
+Payment processing, tax, privacy, consumer terms and certificate claims require explicit provider and owner decisions before launch. Do not fake successful payments or enrolments.
 
-Store JSONL events outside public website assets. Events should include task ID, timestamp, event type, tool name, target, result, duration, changed paths and evaluation evidence as applicable. Secret-like fields and bearer values are redacted before writing.
+### 5. Knowledge and asset library
+- Approved reusable knowledge, source references, briefs, templates, prompts and course assets.
+- Version history, ownership, licence/rights metadata and retention policy.
+- Search and retrieval with workspace-level access controls.
+- Clear distinction between verified facts, hypotheses, generated drafts and approved claims.
 
-Do not log raw customer enquiry contents, access tokens, credentials or private client data.
+## Core architecture boundaries
 
-## Evaluation gates
+- Domain contracts remain provider-neutral.
+- Model calls go through adapters and budget/rate controls.
+- All tools go through a policy-enforcing gateway.
+- Durable persistence is required for tasks, approvals, runs, course versions, learners, payments and audit events.
+- Secrets are held by a credential broker and never placed in agent prompts or trace payloads.
+- External publication, money movement, destructive actions and production releases require explicit approval.
+- Production deployment remains owner-controlled.
+- Client workspaces must not share private context or assets by default.
 
-A future orchestrator should require:
-- Task contract validation.
-- Diff scope validation.
-- `npm run check`.
-- `npm run test:api` and `npm run test:portfolio`.
-- `npm run test:e2e` and axe checks.
-- Lighthouse and dependency audit where configured.
-- Human review for design quality, content truthfulness and high-risk changes.
+## Course data contract
 
-Passing a build alone is not sufficient evidence of completion.
+The initial course contract lives in `scripts/course-factory/course-contract.mjs`. It validates:
+- Stable course, module and lesson identifiers.
+- Audience, level, language, outcomes and structured pricing.
+- Ordered modules, lessons and authored content sections.
+- Supported section types: lesson text, video script, slide deck, exercise, quiz, project, download and reading.
+- Quiz question presence and authored content or an asset reference.
+
+Publication readiness is a separate gate. A valid draft is not automatically sellable. The initial readiness gate checks curriculum depth, minimum lesson count, authored lesson material, assessment, applied project, instructor details, completion criteria and disclaimer.
 
 ## Current implementation status
 
-Implemented in this branch:
-- Task contract validation.
-- Scoped read/write policy decisions.
-- Exact-request, expiring, single-use approval receipts.
-- Explicit denial of agent production deployment.
+Implemented in this feature stack:
+- Task contract validation and path scope checks.
+- Policy decisions and explicit production-deployment denial.
+- Expiring, exact-operation approval receipts (initial replay protection is process-local only).
 - Redacted JSONL trace writer.
-- Node test coverage for core failure cases.
+- Structured course contract and publication-readiness evaluator.
+- Deterministic tests for these domain contracts.
 
-Not yet implemented:
-- Model-provider adapter or agent loop.
-- Orchestrator and task queue.
-- Sandboxed tool execution.
-- Durable approval storage and identity verification.
-- Trace viewer and metrics.
-- Independent evaluator agent and automated task planner.
+Not yet operational:
+- Durable database and migrations for platform entities.
+- Auth, workspace isolation, roles and permission administration.
+- Model provider adapters, orchestrator, durable queues and specialist agent execution.
+- Sandboxed tool gateway and durable approval/replay protection.
+- Run/trace UI, evaluator service, metrics and cost controls.
+- Course authoring UI, asset storage, media processing and version management.
+- Catalogue, checkout, payment webhooks, learner portal, progress, assessments and certificates.
+- Production monitoring, backup/restore, incident response and operational runbooks.
 
-These are intentionally separate follow-on steps. The current primitives must not be described as a complete autonomous agent platform.
+## Delivery sequence
+
+1. **Secure foundation:** repair and pass current CI; harden contracts and approval semantics.
+2. **Runtime kernel:** durable task state, orchestrator, tool gateway, agent registry, execution adapters and evaluator.
+3. **Course factory:** research brief → curriculum → lessons/assets → quality review → versioned course package.
+4. **Course storefront:** catalogue, product pages, payment adapter, enrolment and learner experience.
+5. **Operations control room:** run management, approvals, traces, quality and cost dashboards.
+6. **Pilot and launch:** one internally produced course, test purchases, learner acceptance testing, support and rollback procedures.
+
+Each stage must have working end-to-end tests and evidence before the next stage is treated as complete.
