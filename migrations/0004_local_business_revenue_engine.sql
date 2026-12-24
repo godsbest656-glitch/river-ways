@@ -178,7 +178,7 @@ CREATE TABLE IF NOT EXISTS rw_payments (
   id TEXT PRIMARY KEY,
   invoice_id TEXT NOT NULL REFERENCES rw_invoices(id),
   provider TEXT NOT NULL DEFAULT 'manual',
-  provider_reference TEXT NOT NULL DEFAULT '',
+  provider_reference TEXT,
   amount_minor INTEGER NOT NULL CHECK (amount_minor > 0),
   currency TEXT NOT NULL CHECK (length(currency) = 3),
   status TEXT NOT NULL DEFAULT 'pending'
@@ -189,8 +189,12 @@ CREATE TABLE IF NOT EXISTS rw_payments (
   evidence_reference TEXT,
   idempotency_key TEXT NOT NULL UNIQUE,
   created_at TEXT NOT NULL,
-  UNIQUE(provider, provider_reference)
+  CHECK (provider_reference IS NULL OR length(provider_reference) <= 240)
 );
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_rw_payments_provider_reference
+  ON rw_payments(provider, provider_reference)
+  WHERE provider_reference IS NOT NULL AND provider_reference <> '';
 
 CREATE INDEX IF NOT EXISTS idx_rw_payments_invoice
   ON rw_payments(invoice_id, status);
