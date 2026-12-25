@@ -4,7 +4,9 @@ import path from "node:path";
 const SENSITIVE_ACTIONS = new Set(["external_write", "destructive", "production_deploy", "secret_access"]);
 const ACTIONS = new Set(["read", "write", ...SENSITIVE_ACTIONS]);
 
-const consumedApprovals = new Set();\n\nfunction digest(value) {
+const consumedApprovals = new Set();
+
+function digest(value) {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex");
 }
 
@@ -55,5 +57,6 @@ export function consumeApproval(receipt, { action, target, payload, now = Date.n
   if (receipt.action !== action || receipt.target !== target || receipt.requestHash !== digest({ action, target, payload })) {
     return { valid: false, reason: "Approval does not match this exact operation" };
   }
-  consumedApprovals.add(receipt.id);\n  return { valid: true, receipt: Object.freeze({ ...receipt, consumed: true }) };
+  consumedApprovals.add(receipt.id);
+  return { valid: true, receipt: Object.freeze({ ...receipt, consumed: true }) };
 }
