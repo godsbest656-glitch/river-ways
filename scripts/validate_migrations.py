@@ -7,6 +7,7 @@ EXPECTED_FILES = [
     "0001_leads.sql",
     "0002_lead_pipeline_attribution.sql",
     "0003_lead_operations.sql",
+    "0004_local_business_revenue_engine.sql",
 ]
 
 files = sorted(MIGRATIONS.glob("*.sql"))
@@ -114,9 +115,184 @@ db.execute(
     ("ip-hash", "2026-11-07T10:00:00.000Z", 1),
 )
 
+# Validate the local-business revenue-engine schema and its critical invariants.
+required_revenue_tables = {
+    "rw_sales_campaigns",
+    "rw_business_prospects",
+    "rw_prospect_observations",
+    "rw_prospect_diagnostics",
+    "rw_outreach_drafts",
+    "rw_suppression_records",
+    "rw_proposals",
+    "rw_proposal_versions",
+    "rw_invoices",
+    "rw_payments",
+    "rw_website_jobs",
+    "rw_audit_events",
+}
+actual_tables = {
+    row[0] for row in db.execute(
+        "SELECT name FROM sqlite_master WHERE type = 'table'"
+    )
+}
+missing_revenue_tables = required_revenue_tables - actual_tables
+if missing_revenue_tables:
+    raise SystemExit(f"Missing revenue-engine tables: {sorted(missing_revenue_tables)}")
+
+db.execute(
+    """
+    INSERT INTO rw_sales_campaigns
+      (id, name, geography, vertical, owner_id, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
+    """,
+    ("campaign-1", "Lagos salon pilot", "Lagos, NG", "salon", "owner-1", "2026-12-25T00:00:00Z", "2026-12-25T00:00:00Z"),
+)
+db.execute(
+    """
+    INSERT INTO rw_business_prospects
+      (id, campaign_id, canonical_name, dedupe_key, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?)
+    """,
+    ("prospect-1", "campaign-1", "Example Salon", "example-salon-lagos", "2026-12-25T00:00:00Z", "2026-12-25T00:00:00Z"),
+)
+db.execute(
+    """
+    INSERT INTO rw_prospect_observations
+      (id, prospect_id, source_type, source_url, observed_field, observed_value,
+       evidence_level, retrieved_at, created_by)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    """,
+    ("observation-1", "prospect-1", "website", "https://example.test", "booking_cta", "No booking CTA observed", "observed", "2026-12-25T00:00:00Z", "research-agent"),
+)
+db.execute(
+    """
+    INSERT INTO rw_prospect_diagnostics
+      (id, prospect_id, rubric_version, observed_friction_json,
+       score_breakdown_json, total_score, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
+    """,
+    ("diagnostic-1", "prospect-1", "v1", "[]", "{}", 70, "2026-12-25T00:00:00Z"),
+)
+db.execute(
+    """
+    INSERT INTO rw_outreach_drafts
+      (id, prospect_id, channel, recipient, recipient_source_url, body,
+       created_by, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    """,
+    ("outreach-1", "prospect-1", "whatsapp", "+2340000000000", "https://example.test/contact", "Draft only", "operator-1", "2026-12-25T00:00:00Z", "2026-12-25T00:00:00Z"),
+)
+db.execute(
+    """
+    INSERT INTO rw_suppression_records
+      (id, prospect_id, channel, recipient_key_hash, reason, source, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
+    """,
+    ("suppression-1", "prospect-1", "whatsapp", "hashed-recipient", "test", "operator", "2026-12-25T00:00:00Z"),
+)
+db.execute(
+    """
+    INSERT INTO rw_proposals (id, prospect_id, created_by, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?)
+    """,
+    ("proposal-1", "prospect-1", "operator-1", "2026-12-25T00:00:00Z", "2026-12-25T00:00:00Z"),
+)
+db.execute(
+    """
+    INSERT INTO rw_proposal_versions
+      (id, proposal_id, version, scope_json, line_items_json, amount_minor,
+       currency, payment_terms_json, content_hash, created_by, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    """,
+    ("proposal-version-1", "proposal-1", 1, "{}", "[]", 85000000, "NGN", "{}", "sha256:test", "operator-1", "2026-12-25T00:00:00Z"),
+)
+db.execute(
+    """
+    INSERT INTO rw_invoices
+      (id, proposal_id, proposal_version, invoice_number, amount_minor,
+       currency, issued_at, created_by)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    """,
+    ("invoice-1", "proposal-1", 1, "RW-TEST-0001", 85000000, "NGN", "2026-12-25T00:00:00Z", "operator-1"),
+)
+
+# Multiple partial manual payments without provider references must be valid.
+for payment_id, amount, key in (
+    ("payment-1", 51000000, "manual-payment-1"),
+    ("payment-2", 25500000, "manual-payment-2"),
+):
+    db.execute(
+        """
+        INSERT INTO rw_payments
+          (id, invoice_id, amount_minor, currency, idempotency_key, created_at)
+        VALUES (?, ?, ?, ?, ?, ?)
+        """,
+        (payment_id, "invoice-1", amount, "NGN", key, "2026-12-25T00:00:00Z"),
+    )
+
+db.execute(
+    """
+    INSERT INTO rw_website_jobs
+      (id, prospect_id, proposal_id, proposal_version, brief_json,
+       template_key, template_version, created_by, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    """,
+    ("website-job-1", "prospect-1", "proposal-1", 1, "{}", "salon-booking", "v1", "operator-1", "2026-12-25T00:00:00Z", "2026-12-25T00:00:00Z"),
+)
+db.execute(
+    """
+    INSERT INTO rw_audit_events
+      (id, actor_type, actor_id, action, entity_type, entity_id,
+       correlation_id, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    """,
+    ("audit-1", "agent", "research-agent", "prospect.observed", "prospect", "prospect-1", "correlation-1", "2026-12-25T00:00:00Z"),
+)
+
+def expect_integrity_error(statement, parameters=()):
+    try:
+        db.execute(statement, parameters)
+    except sqlite3.IntegrityError:
+        return
+    raise SystemExit(f"Expected a CHECK, UNIQUE, or foreign-key constraint to reject: {statement}")
+
+expect_integrity_error(
+    "INSERT INTO rw_business_prospects (id, campaign_id, canonical_name, dedupe_key, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)",
+    ("prospect-duplicate", "campaign-1", "Duplicate", "example-salon-lagos", "2026-12-25T00:00:00Z", "2026-12-25T00:00:00Z"),
+)
+expect_integrity_error(
+    "UPDATE rw_business_prospects SET lifecycle_state = 'not-a-state' WHERE id = 'prospect-1'"
+)
+expect_integrity_error(
+    "INSERT INTO rw_payments (id, invoice_id, amount_minor, currency, idempotency_key, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+    ("payment-duplicate-key", "invoice-1", 100, "NGN", "manual-payment-1", "2026-12-25T00:00:00Z"),
+)
+db.execute(
+    """
+    INSERT INTO rw_payments
+      (id, invoice_id, provider, provider_reference, amount_minor, currency,
+       idempotency_key, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    """,
+    ("payment-provider-1", "invoice-1", "paystack", "provider-ref-1", 100, "NGN", "provider-key-1", "2026-12-25T00:00:00Z"),
+)
+expect_integrity_error(
+    """
+    INSERT INTO rw_payments
+      (id, invoice_id, provider, provider_reference, amount_minor, currency,
+       idempotency_key, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    """,
+    ("payment-provider-duplicate", "invoice-1", "paystack", "provider-ref-1", 100, "NGN", "provider-key-2", "2026-12-25T00:00:00Z"),
+)
+expect_integrity_error(
+    "INSERT INTO rw_business_prospects (id, campaign_id, canonical_name, dedupe_key, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?)",
+    ("prospect-orphan", "missing-campaign", "Orphan", "orphan", "2026-12-25T00:00:00Z", "2026-12-25T00:00:00Z"),
+)
+
 print(
-    "Validated 3 D1 migrations, "
+    "Validated 4 D1 migrations, "
     f"{len(required_columns)} required lead columns, "
     f"{len(required_indexes)} indexes, 2 triggers, the ops_open_leads view, "
-    "default values, follow-up overdue logic and CHECK constraints."
+    "default values, follow-up overdue logic, revenue-engine tables, partial manual payments, provider-reference uniqueness, idempotency, foreign keys and CHECK constraints."
 )
