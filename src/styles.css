@@ -144,10 +144,19 @@ h3 { letter-spacing: -.035em; }
 .service-feature-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 17px; }
 .service-feature { overflow: hidden; border: 1px solid #d4e7ee; border-radius: 16px; background: rgba(255,255,255,.88); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
 .service-feature:hover { transform: translateY(-4px); border-color: #8bcfe3; box-shadow: 0 24px 50px rgba(12,66,91,.09); }
-.service-image-wrap { position: relative; height: 188px; overflow: hidden; background: #cfe8f0; }
-.service-image-wrap::after { position: absolute; inset: 0; background: linear-gradient(0deg,rgba(6,36,58,.45),transparent 60%); content: ''; pointer-events: none; }
-.service-image-wrap img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.72) contrast(1.02); transition: transform .55s ease, filter .4s ease; }
-.service-feature:hover .service-image-wrap img { transform: scale(1.045); filter: saturate(.95) contrast(1.02); }
+.service-image-wrap { position: relative; height: 188px; overflow: hidden; isolation: isolate; background: radial-gradient(ellipse at 50% 45%,#b8e9f5 0%,#5caec9 38%,#0d4968 100%); color: #e8fbff; }
+.service-image-wrap::before { position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px); background-size: 34px 34px; content: ''; mask-image: linear-gradient(transparent,#000 20%,#000 80%,transparent); }
+.service-image-wrap::after { position: absolute; inset: 0; z-index: 0; background: linear-gradient(0deg,rgba(6,36,58,.58),transparent 68%); content: ''; pointer-events: none; }
+.artwork-orbit { position: absolute; top: 50%; left: 50%; width: 180px; height: 180px; border: 1px solid rgba(231,250,255,.46); border-radius: 50%; transform: translate(-50%,-50%) rotate(-24deg) scaleY(.42); }
+.artwork-orbit-two { width: 230px; height: 230px; transform: translate(-50%,-50%) rotate(35deg) scaleY(.48); border-color: rgba(231,250,255,.24); }
+.artwork-current { position: absolute; top: 50%; left: -10%; width: 120%; height: 90px; border-top: 2px solid rgba(226,250,255,.72); border-radius: 50%; filter: drop-shadow(0 0 9px rgba(190,242,255,.85)); transform: translateY(-20%) rotate(-9deg); }
+.artwork-core { position: absolute; top: 50%; left: 50%; display: grid; width: 90px; height: 90px; place-items: center; border: 1px solid rgba(255,255,255,.6); border-radius: 28px; background: linear-gradient(145deg,rgba(233,251,255,.34),rgba(16,95,127,.28)); box-shadow: 0 14px 44px rgba(2,30,49,.2),inset 0 1px rgba(255,255,255,.38); color: #f2fdff; backdrop-filter: blur(9px); transform: translate(-50%,-50%) rotate(-7deg); }
+.service-artwork-02 { background: radial-gradient(ellipse at 65% 40%,#d7f4fa 0%,#6bbad1 36%,#155b7b 100%); }
+.service-artwork-02 .artwork-core { border-radius: 50%; transform: translate(-50%,-50%) rotate(0); }
+.service-artwork-03 { background: radial-gradient(ellipse at 45% 42%,#d1f4f6 0%,#3b9fba 38%,#073c5b 100%); }
+.service-artwork-03 .artwork-core { border-radius: 18px 50% 18px 50%; transform: translate(-50%,-50%) rotate(12deg); }
+.service-feature:hover .artwork-core { box-shadow: 0 16px 54px rgba(2,30,49,.32),0 0 24px rgba(197,244,255,.32),inset 0 1px rgba(255,255,255,.5); }
+
 .service-image-index { position: absolute; z-index: 1; bottom: 14px; left: 17px; color: white; font-size: 8px; font-weight: 800; letter-spacing: .14em; }
 .service-feature-copy { padding: 22px 22px 21px; }
 .service-icon { display: grid; width: 39px; height: 39px; place-items: center; border: 1px solid #cbe4ed; border-radius: 50%; background: #f0fbfe; color: var(--blue-2); }
