@@ -224,6 +224,16 @@ expect_integrity_error(
     """,
     ("invoice-unaccepted", "proposal-1", 1, "RW-TEST-UNACCEPTED", 85000000, "NGN", "2026-12-25T00:00:00Z", "operator-1"),
 )
+expect_integrity_error(
+    """
+    INSERT INTO rw_proposals
+      (id, prospect_id, current_version, status, accepted_version,
+       accepted_by, accepted_at, created_by, created_at, updated_at)
+    VALUES (?, ?, 1, 'accepted', 1, 'client-1', '2026-12-25T01:00:00Z',
+            'operator-1', '2026-12-25T00:00:00Z', '2026-12-25T00:00:00Z')
+    """,
+    ("proposal-bypass", "prospect-1"),
+)
 db.execute(
     """
     UPDATE rw_proposals
@@ -234,6 +244,24 @@ db.execute(
 )
 expect_integrity_error(
     "UPDATE rw_proposals SET accepted_version = 2 WHERE id = 'proposal-1'"
+)
+expect_integrity_error(
+    "UPDATE rw_proposals SET current_version = 2 WHERE id = 'proposal-1'"
+)
+expect_integrity_error(
+    "UPDATE rw_proposal_versions SET scope_json = '{\"changed\":true}' WHERE id = 'proposal-version-1'"
+)
+expect_integrity_error(
+    "DELETE FROM rw_proposal_versions WHERE id = 'proposal-version-1'"
+)
+expect_integrity_error(
+    """
+    INSERT INTO rw_invoices
+      (id, proposal_id, proposal_version, invoice_number, amount_minor,
+       currency, status, issued_at, created_by)
+    VALUES (?, ?, ?, ?, ?, ?, 'paid', ?, ?)
+    """,
+    ("invoice-bypass", "proposal-1", 1, "RW-TEST-PAID-BYPASS", 85000000, "NGN", "2026-12-25T00:00:00Z", "operator-1"),
 )
 db.execute(
     """
@@ -280,6 +308,15 @@ db.execute(
 
 # Commercial gates: partial/unverified payments cannot unlock paid status or delivery.
 expect_integrity_error(
+    """
+    INSERT INTO rw_payments
+      (id, invoice_id, amount_minor, currency, idempotency_key, created_at,
+       status)
+    VALUES (?, ?, ?, ?, ?, ?, 'verified')
+    """,
+    ("payment-bypass", "invoice-1", 100, "NGN", "payment-bypass", "2026-12-25T01:59:00Z"),
+)
+expect_integrity_error(
     "UPDATE rw_invoices SET status = 'paid' WHERE id = 'invoice-1'"
 )
 expect_integrity_error(
@@ -320,6 +357,16 @@ db.execute(
 db.execute("UPDATE rw_invoices SET status = 'paid' WHERE id = 'invoice-1'")
 db.execute(
     "UPDATE rw_website_jobs SET payment_gate_status = 'satisfied' WHERE id = 'website-job-1'"
+)
+expect_integrity_error(
+    """
+    INSERT INTO rw_website_jobs
+      (id, prospect_id, proposal_id, proposal_version, payment_gate_status,
+       brief_json, template_key, template_version, created_by, created_at, updated_at)
+    VALUES (?, ?, ?, ?, 'exception_approved', ?, ?, ?, ?, ?, ?)
+    """,
+    ("website-job-exception-bypass", "prospect-1", "proposal-1", 1, "{}",
+     "salon-booking", "v1", "operator-1", "2026-12-25T02:02:30Z", "2026-12-25T02:02:30Z"),
 )
 # Exceptions require a separate approval audit record bound to the exact job.
 db.execute(
