@@ -36,10 +36,10 @@ Do not infer status from branch names, previous reports or the existence of a UI
 | ID | User outcome / capability | Required records or interfaces | Controls | Acceptance evidence | Initial status |
 |---|---|---|---|---|---|
 | RW-U-101 | Visitor submits an enquiry | enquiries/leads, source, consent/context | validation, abuse protection, deduplication | API tests and controlled preview submission | in_progress |
-| RW-U-102 | Operator qualifies a prospect | prospects, sources, observations, rubric | provenance and confidence | source review and qualification tests | not_audited |
+| RW-U-102 | Operator qualifies a prospect | prospects, sources, observations, rubric | provenance and confidence | source review and qualification tests | implemented_unverified |
 | RW-U-103 | Operator manages customer relationship | organizations, contacts, interactions | access scope and opt-out state | CRM CRUD and authorization tests | not_started |
-| RW-U-104 | Client receives a clear proposal | proposals, versions, line items, terms | immutable accepted version | proposal acceptance tests | not_started |
-| RW-U-105 | Payment is correctly verified | invoices, payments, verification evidence | provider confirmation or attributable manual verification | reconciliation and duplicate-payment tests | not_started |
+| RW-U-104 | Client receives a clear proposal | proposals, versions, line items, terms | immutable accepted version | proposal acceptance tests | implemented_unverified |
+| RW-U-105 | Payment is correctly verified | invoices, payments, verification evidence | provider confirmation or attributable manual verification | reconciliation and duplicate-payment tests | implemented_unverified |
 | RW-U-106 | Paid scope becomes a project | engagements, projects, milestones | payment/scope gate | project-creation eligibility tests | not_started |
 | RW-U-107 | Client knows next steps | onboarding checklist, notifications | no false delivery claims | end-to-end onboarding test | not_started |
 
@@ -89,6 +89,14 @@ Do not infer status from branch names, previous reports or the existence of a UI
 | RW-U-504 | Team can integrate resources without creating lock-in or duplicate systems | adapters, version pins, data contracts, ownership and exit plan | one source of truth; least privilege; reversible integration | integration tests, export/rollback test and dependency review | not_started |
 | RW-U-505 | Team can measure whether resource reuse accelerates delivery | implementation effort, integration effort, time-to-capability, defects and operating cost | measure actuals; do not claim estimated savings as achieved | completed work-package evidence and post-implementation review | not_started |
 | RW-U-506 | Team can reuse established protocols and standards consistently | protocol/standard catalogue, version and conformance evidence | choose by interoperability need; no protocol adoption by trend | contract tests and documented conformance decision | not_started |
+
+## Implementation evidence — commercial workflow foundation
+
+The current branch adds a deterministic qualification evaluator in `functions/lib/revenue-engine/qualification.js`. It enforces the six-category v1 rubric, source evidence for awarded points, an inferred-evidence ceiling, hard-disqualifier precedence and priority/manual-review/not-qualified outcomes. Automated tests are in `tests/revenue-engine/qualification.test.mjs`.
+
+Migration `0005_commercial_workflow_integrity.sql` adds database-level controls for attributable proposal acceptance, accepted-version immutability, invoice issuance only against an accepted version, payment verification evidence, invoice paid-state reconciliation and payment-gated website-job creation. A payment-gate exception requires a separate approval audit event bound to the website-job record.
+
+These are domain and database controls, not a complete operator application or authenticated workflow API. They remain `implemented_unverified` until the exact branch checks pass and the controls are exercised through the intended D1 runtime. No migration has been applied to Preview or Production.
 
 ## Implementation mapping rules
 
