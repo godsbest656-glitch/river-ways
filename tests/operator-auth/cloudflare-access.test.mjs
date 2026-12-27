@@ -211,8 +211,8 @@ test("refreshes the team's JWKS once when a token presents a rotated key id", as
   const oldKeys = await setup();
   const rotatedKeys = await setup();
   const rotatedJwk = { ...rotatedKeys.jwk, kid: "rotated-key" };
-  const token = await createToken(rotatedKeys.pair, { iss: teamDomain }, { kid: "rotated-key" });
   const teamDomain = "https://rotation-test.cloudflareaccess.com";
+  const token = await createToken(rotatedKeys.pair, { iss: teamDomain }, { kid: "rotated-key" });
   let fetchCount = 0;
 
   const result = await authenticateCloudflareAccess(
