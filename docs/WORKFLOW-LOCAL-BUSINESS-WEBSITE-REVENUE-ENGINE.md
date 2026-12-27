@@ -272,6 +272,12 @@ Do not attempt full autonomous agency operations in the first slice.
 - Every state change has actor, timestamp and audit event.
 - Funnel reports reconcile to source records and distinguish cash collected from pipeline value.
 
+## Implementation status note — 27 December 2026
+
+The branch now contains an evidence-backed v1 qualification evaluator and migration-level commercial gates in `0005_commercial_workflow_integrity.sql`. These enforce proposal-version acceptance before invoice issuance, payment-verification evidence, paid-invoice reconciliation, accepted proposal immutability and website-job payment eligibility. The Python migration validator exercises both valid and rejected paths.
+
+This is a foundation increment only. It does not yet provide an authenticated operator API, a prospect research/import interface, an outreach provider, a proposal/invoice UI, payment-provider webhooks, or a project-delivery dashboard. No D1 environment has been migrated. Those are subsequent implementation slices and must be verified independently.
+
 ## 10. Implementation sequence
 
 1. Audit current branch and existing enquiry/lead migrations, agent runtime and tests.
