@@ -176,3 +176,32 @@ test("rejects unsafe Access team-domain configuration before fetching keys", asy
   assert.equal(result.response.status, 503);
   assert.equal(fetchCalled, false);
 });
+
+
+test("rejects weak or incorrectly purposed RSA signing keys", async (t) => {
+  const { pair, jwk, config } = await setup();
+  const token = await createToken(pair);
+  const cases = [
+    ["key not permitted for verification", { ...jwk, key_ops: ["encrypt"] }],
+    ["weak RSA modulus", { ...jwk, n: base64url(new Uint8Array(128).fill(255)) }],
+    ["non-standard public exponent", { ...jwk, e: base64url(new Uint8Array([3])) }],
+  ];
+  for (const [label, key] of cases) {
+    await t.test(label, async () => {
+      await assert.rejects(() => verifyAccessToken(token, config, { keys: [key], nowMs, cryptoImpl: webcrypto }));
+    });
+  }
+});
+
+test("rejects critical or unencoded JWT header extensions", async (t) => {
+  const { pair, jwk, config } = await setup();
+  for (const [label, header] of [
+    ["critical extension", { crit: ["custom"] }],
+    ["unencoded payload", { b64: false }],
+  ]) {
+    await t.test(label, async () => {
+      const token = await createToken(pair, {}, header);
+      await assert.rejects(() => verifyAccessToken(token, config, { keys: [jwk], nowMs, cryptoImpl: webcrypto }));
+    });
+  }
+});
