@@ -184,7 +184,7 @@ export default function App() {
     setFormError('');
     setFormSuccess('');
 
-    if (!form.name.trim() || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(form.email)) {
+    if (!form.name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
       setFormError('Add your name and a valid email address to continue.');
       return;
     }
@@ -193,10 +193,10 @@ export default function App() {
     const subject = encodeURIComponent('River Ways consultation — ' + (form.company || form.name));
     const body = encodeURIComponent(
       'Name: ' + form.name +
-      '\\nEmail: ' + form.email +
-      '\\nCompany: ' + (form.company || 'Not provided') +
-      '\\nPrimary goal: ' + form.goal +
-      '\\n\\nContext:\\n' + (form.details || 'Not provided')
+      '\nEmail: ' + form.email +
+      '\nCompany: ' + (form.company || 'Not provided') +
+      '\nPrimary goal: ' + form.goal +
+      '\n\nContext:\n' + (form.details || 'Not provided')
     );
     window.location.href = 'mailto:akinsify0511@gmail.com?subject=' + subject + '&body=' + body;
     setFormSuccess('Your email app should open with your project brief. Review it and send the email to complete your enquiry.');
