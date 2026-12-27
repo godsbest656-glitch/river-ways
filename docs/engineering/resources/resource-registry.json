@@ -1,0 +1,630 @@
+{
+  "schemaVersion": 1,
+  "registryId": "RW-RESOURCE-INTELLIGENCE-001",
+  "owner": "River Ways",
+  "scope": "River Ways agency and its internal operating platform; excludes Avenize/fabric.",
+  "policy": {
+    "statuses": [
+      "candidate",
+      "investigating",
+      "approved",
+      "integrated",
+      "operational",
+      "rejected",
+      "deferred"
+    ],
+    "decisions": [
+      "evaluate",
+      "reuse_existing",
+      "adopt",
+      "integrate",
+      "adapt",
+      "learn_from",
+      "defer",
+      "reject"
+    ],
+    "verificationStates": [
+      "not_audited",
+      "unknown",
+      "pass",
+      "fail",
+      "not_applicable"
+    ],
+    "adoptionRule": "No resource may be marked approved, integrated or operational until licence, maintenance, security, integration and cost have explicit passing or justified not-applicable assessments with evidence. Integrated and operational resources require integration evidence; operational resources also require operational-test evidence.",
+    "paidUsageRule": "No new paid subscription, metered API, paid asset or recurring cost without explicit owner approval.",
+    "evidenceRule": "A repository URL or documentation link is discovery evidence only; it is not licence, security, integration or operational proof."
+  },
+  "resources": [
+    {
+      "id": "n8n",
+      "name": "n8n",
+      "kind": "repository",
+      "category": "workflow-automation",
+      "sourceUrl": "https://github.com/n8n-io/n8n",
+      "capabilityIds": [
+        "RW-U-002",
+        "RW-U-006",
+        "RW-U-008"
+      ],
+      "intendedUse": "Workflow automation and integrations; evaluate as an internal workflow tool, not as an assumed replacement for durable application workflows.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "chatwoot",
+      "name": "Chatwoot",
+      "kind": "repository",
+      "category": "customer-communication",
+      "sourceUrl": "https://github.com/chatwoot/chatwoot",
+      "capabilityIds": [
+        "RW-U-103",
+        "RW-U-107",
+        "RW-U-202"
+      ],
+      "intendedUse": "Customer conversations and support; adopt only when the agency support workflow and hosting burden justify it.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "openproject",
+      "name": "OpenProject",
+      "kind": "repository",
+      "category": "project-management",
+      "sourceUrl": "https://github.com/opf/openproject",
+      "capabilityIds": [
+        "RW-U-201",
+        "RW-U-202",
+        "RW-U-203"
+      ],
+      "intendedUse": "Project and work management; compare with the minimum native project model before adding a second source of truth.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "appflowy",
+      "name": "AppFlowy",
+      "kind": "repository",
+      "category": "knowledge-management",
+      "sourceUrl": "https://github.com/AppFlowy-IO/AppFlowy",
+      "capabilityIds": [
+        "RW-U-007",
+        "RW-U-201"
+      ],
+      "intendedUse": "Knowledge and workspace management; assess as a reference or optional workspace, not a default dependency.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "postiz",
+      "name": "Postiz",
+      "kind": "repository",
+      "category": "social-publishing",
+      "sourceUrl": "https://github.com/gitroomhq/postiz-app",
+      "capabilityIds": [
+        "RW-U-305",
+        "RW-U-306",
+        "RW-U-307"
+      ],
+      "intendedUse": "Social publishing workflow candidate; require account permissions, approval and provider receipts.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "firecrawl",
+      "name": "Firecrawl",
+      "kind": "repository",
+      "category": "web-research",
+      "sourceUrl": "https://github.com/firecrawl/firecrawl",
+      "capabilityIds": [
+        "RW-U-401",
+        "RW-U-402"
+      ],
+      "intendedUse": "Website research and extraction; check source terms, rate limits, SSRF boundaries and operating cost.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "google-maps-scraper",
+      "name": "Google Maps Scraper",
+      "kind": "repository",
+      "category": "lead-research",
+      "sourceUrl": "https://github.com/gosom/google-maps-scraper",
+      "capabilityIds": [
+        "RW-U-401",
+        "RW-U-402"
+      ],
+      "intendedUse": "Public business discovery candidate; verify terms, data provenance, maintenance and lawful processing before use.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "leadhunt",
+      "name": "LeadHunt",
+      "kind": "repository",
+      "category": "lead-research",
+      "sourceUrl": "https://github.com/Guru-Panda/leadhunt",
+      "capabilityIds": [
+        "RW-U-401",
+        "RW-U-402"
+      ],
+      "intendedUse": "Ideal-customer lead discovery candidate; verify upstream identity, licence, output quality and data sources.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "twenty",
+      "name": "Twenty",
+      "kind": "repository",
+      "category": "crm",
+      "sourceUrl": "https://github.com/twentyhq/twenty",
+      "capabilityIds": [
+        "RW-U-103",
+        "RW-U-104",
+        "RW-U-107"
+      ],
+      "intendedUse": "Open-source CRM candidate; compare its data model and operating cost with the existing lead foundation.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "remotion",
+      "name": "Remotion",
+      "kind": "repository",
+      "category": "creative-production",
+      "sourceUrl": "https://github.com/remotion-dev/remotion",
+      "capabilityIds": [
+        "RW-U-301",
+        "RW-U-303",
+        "RW-U-304"
+      ],
+      "intendedUse": "Programmatic video production candidate; assess licence, rendering requirements and per-output cost.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "motion-canvas",
+      "name": "Motion Canvas",
+      "kind": "repository",
+      "category": "creative-production",
+      "sourceUrl": "https://github.com/motion-canvas/motion-canvas",
+      "capabilityIds": [
+        "RW-U-301",
+        "RW-U-303",
+        "RW-U-304"
+      ],
+      "intendedUse": "Code-driven motion graphics candidate for reusable creative production.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "comfyui",
+      "name": "ComfyUI",
+      "kind": "repository",
+      "category": "creative-production",
+      "sourceUrl": "https://github.com/comfyanonymous/ComfyUI",
+      "capabilityIds": [
+        "RW-U-301",
+        "RW-U-303",
+        "RW-U-304"
+      ],
+      "intendedUse": "Node-based generative media workflow candidate; GPU, model, licensing and asset provenance must be assessed.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "blender",
+      "name": "Blender",
+      "kind": "repository",
+      "category": "creative-production",
+      "sourceUrl": "https://github.com/blender/blender",
+      "capabilityIds": [
+        "RW-U-301",
+        "RW-U-303",
+        "RW-U-304"
+      ],
+      "intendedUse": "3D production and rendering platform; evaluate operator skill, compute and pipeline integration.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "react-bits",
+      "name": "React Bits",
+      "kind": "repository",
+      "category": "design-ui",
+      "sourceUrl": "https://github.com/DavidHDev/react-bits",
+      "capabilityIds": [
+        "RW-U-301",
+        "RW-U-304"
+      ],
+      "intendedUse": "Reusable React interaction and component reference; select individual components after licence and performance review.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "kind": "repository",
+      "category": "testing",
+      "sourceUrl": "https://github.com/microsoft/playwright",
+      "capabilityIds": [
+        "RW-U-003",
+        "RW-U-304",
+        "RW-U-407"
+      ],
+      "intendedUse": "Browser automation and end-to-end verification; reuse the existing project test foundation.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "axe-core",
+      "name": "axe-core",
+      "kind": "repository",
+      "category": "accessibility-testing",
+      "sourceUrl": "https://github.com/dequelabs/axe-core",
+      "capabilityIds": [
+        "RW-U-003",
+        "RW-U-304"
+      ],
+      "intendedUse": "Automated accessibility testing engine; combine with manual accessibility review.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "temporal",
+      "name": "Temporal",
+      "kind": "repository",
+      "category": "durable-workflows",
+      "sourceUrl": "https://github.com/temporalio/temporal",
+      "capabilityIds": [
+        "RW-U-002",
+        "RW-U-006",
+        "RW-U-408"
+      ],
+      "intendedUse": "Durable workflow orchestration candidate; defer unless native persisted jobs prove insufficient.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "mcp-spec",
+      "name": "Model Context Protocol",
+      "kind": "protocol",
+      "category": "agent-interoperability",
+      "sourceUrl": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "capabilityIds": [
+        "RW-U-404",
+        "RW-U-406"
+      ],
+      "intendedUse": "Standard interface for connecting agents to tools and resources; implement behind a permission-enforcing gateway.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "a2a",
+      "name": "Agent2Agent protocol",
+      "kind": "protocol",
+      "category": "agent-interoperability",
+      "sourceUrl": "https://github.com/a2aproject/A2A",
+      "capabilityIds": [
+        "RW-U-404",
+        "RW-U-407"
+      ],
+      "intendedUse": "Agent-to-agent interoperability protocol; adopt only where multi-agent boundaries require it.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "ag-ui",
+      "name": "AG-UI",
+      "kind": "protocol",
+      "category": "agent-user-interface",
+      "sourceUrl": "https://github.com/ag-ui-protocol/ag-ui",
+      "capabilityIds": [
+        "RW-U-002",
+        "RW-U-405",
+        "RW-U-408"
+      ],
+      "intendedUse": "Agent-to-user interaction protocol candidate for observable, interruptible agent experiences.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "openapi",
+      "name": "OpenAPI Specification",
+      "kind": "standard",
+      "category": "api-contracts",
+      "sourceUrl": "https://github.com/OAI/OpenAPI-Specification",
+      "capabilityIds": [
+        "RW-U-002",
+        "RW-U-003",
+        "RW-U-404"
+      ],
+      "intendedUse": "Machine-readable API contracts for typed, testable service boundaries.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "opentelemetry",
+      "name": "OpenTelemetry",
+      "kind": "standard",
+      "category": "observability",
+      "sourceUrl": "https://github.com/open-telemetry/opentelemetry-specification",
+      "capabilityIds": [
+        "RW-U-006",
+        "RW-U-405",
+        "RW-U-408"
+      ],
+      "intendedUse": "Vendor-neutral telemetry conventions for traces, metrics and logs.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "owasp-asvs",
+      "name": "OWASP ASVS",
+      "kind": "standard",
+      "category": "application-security",
+      "sourceUrl": "https://github.com/OWASP/ASVS",
+      "capabilityIds": [
+        "RW-U-001",
+        "RW-U-005",
+        "RW-U-007"
+      ],
+      "intendedUse": "Verifiable application security requirements for risk-based security assurance.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "wcag",
+      "name": "WCAG",
+      "kind": "standard",
+      "category": "accessibility",
+      "sourceUrl": "https://www.w3.org/TR/WCAG22/",
+      "capabilityIds": [
+        "RW-U-003",
+        "RW-U-304"
+      ],
+      "intendedUse": "Accessibility success criteria; use WCAG 2.2 AA as the target baseline where applicable.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    },
+    {
+      "id": "oauth-oidc",
+      "name": "OAuth 2.0 and OpenID Connect",
+      "kind": "standard",
+      "category": "identity-access",
+      "sourceUrl": "https://openid.net/developers/how-connect-works/",
+      "capabilityIds": [
+        "RW-U-001",
+        "RW-U-005",
+        "RW-U-007"
+      ],
+      "intendedUse": "Established identity and delegated-authorization standards; select a compatible implementation after threat modelling.",
+      "decision": "evaluate",
+      "status": "candidate",
+      "evaluation": {
+        "licence": "not_audited",
+        "maintenance": "not_audited",
+        "security": "not_audited",
+        "integration": "not_audited",
+        "cost": "not_audited"
+      },
+      "evidence": [],
+      "notes": "Seed candidate from River Ways resource research. No adoption, installation or current upstream health is asserted."
+    }
+  ]
+}
