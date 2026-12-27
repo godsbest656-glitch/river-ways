@@ -12,7 +12,8 @@
     "validate:resources": "node scripts/validate-resource-registry.mjs",
     "test:revenue": "node --test tests/revenue-engine/*.test.mjs",
     "validate:migrations": "python scripts/validate_migrations.py",
-    "test:agency-foundation": "npm run test:resources && npm run test:revenue && npm run validate:resources && npm run validate:migrations"
+    "test:agency-foundation": "npm run test:resources && npm run test:revenue && npm run validate:resources && npm run validate:migrations && npm run test:operator-auth",
+    "test:operator-auth": "node --test tests/operator-auth/*.test.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

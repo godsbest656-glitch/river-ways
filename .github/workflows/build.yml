@@ -1,9 +1,9 @@
 name: Build and agency foundation checks
 on:
   push:
-    branches: [main]
+    branches: [main, "feat/**"]
   pull_request:
-    branches: [main]
+    branches: [main, feat/agency-engineering-foundation]
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: 22
       - run: npm install
-      - name: Verify resource and revenue foundation
+      - name: Verify resource, revenue and operator security foundation
         run: npm run test:agency-foundation
       - name: Build website
         run: npm run build
