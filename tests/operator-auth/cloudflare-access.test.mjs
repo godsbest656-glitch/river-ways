@@ -126,3 +126,53 @@ test("validates the assertion against the configured team's live JWKS endpoint",
   assert.deepEqual(result.identity, { email });
   assert.equal(requestedUrl, `${issuer}/cdn-cgi/access/certs`);
 });
+
+
+test("rejects future not-before and issue-time claims and missing expiry", async (t) => {
+  const { pair, jwk, config } = await setup();
+  for (const [label, claims] of [
+    ["future not-before", { nbf: nowSeconds + 120 }],
+    ["future issue-time", { iat: nowSeconds + 120 }],
+    ["missing expiry", { exp: undefined }],
+  ]) {
+    await t.test(label, async () => {
+      const token = await createToken(pair, claims);
+      await assert.rejects(() => verifyAccessToken(token, config, { keys: [jwk], nowMs, cryptoImpl: webcrypto }));
+    });
+  }
+});
+
+test("rejects unsupported algorithms, malformed compact tokens and non-signing JWKs", async (t) => {
+  const { pair, jwk, config } = await setup();
+  await t.test("unsupported algorithm", async () => {
+    const token = await createToken(pair, {}, { alg: "HS256" });
+    await assert.rejects(() => verifyAccessToken(token, config, { keys: [jwk], nowMs, cryptoImpl: webcrypto }));
+  });
+  await t.test("malformed compact token", async () => {
+    await assert.rejects(() => verifyAccessToken("not-a-jwt", config, { keys: [jwk], nowMs, cryptoImpl: webcrypto }));
+  });
+  await t.test("encryption-only key", async () => {
+    const token = await createToken(pair);
+    await assert.rejects(() => verifyAccessToken(token, config, {
+      keys: [{ ...jwk, use: "enc" }], nowMs, cryptoImpl: webcrypto,
+    }));
+  });
+});
+
+test("rejects unsafe Access team-domain configuration before fetching keys", async () => {
+  let fetchCalled = false;
+  const result = await authenticateCloudflareAccess(
+    new Request("https://example.com/api/operator/health", {
+      headers: { "cf-access-jwt-assertion": "header.payload.signature" },
+    }),
+    {
+      CF_ACCESS_TEAM_DOMAIN: "https://attacker.example/cloudflareaccess.com",
+      CF_ACCESS_AUD: audience,
+      OPERATOR_EMAILS: email,
+    },
+    { fetchImpl: async () => { fetchCalled = true; return new Response("{}"); } }
+  );
+  assert.equal(result.ok, false);
+  assert.equal(result.response.status, 503);
+  assert.equal(fetchCalled, false);
+});
