@@ -8,6 +8,7 @@ EXPECTED_FILES = [
     "0002_lead_pipeline_attribution.sql",
     "0003_lead_operations.sql",
     "0004_local_business_revenue_engine.sql",
+    "0005_commercial_workflow_integrity.sql",
 ]
 
 files = sorted(MIGRATIONS.glob("*.sql"))
@@ -206,6 +207,27 @@ db.execute(
     """,
     ("proposal-version-1", "proposal-1", 1, "{}", "[]", 85000000, "NGN", "{}", "sha256:test", "operator-1", "2026-12-25T00:00:00Z"),
 )
+# An invoice cannot be issued against an unaccepted proposal.
+expect_integrity_error(
+    """
+    INSERT INTO rw_invoices
+      (id, proposal_id, proposal_version, invoice_number, amount_minor,
+       currency, issued_at, created_by)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    """,
+    ("invoice-unaccepted", "proposal-1", 1, "RW-TEST-UNACCEPTED", 85000000, "NGN", "2026-12-25T00:00:00Z", "operator-1"),
+)
+db.execute(
+    """
+    UPDATE rw_proposals
+    SET status = 'accepted', accepted_version = 1,
+        accepted_by = 'client-1', accepted_at = '2026-12-25T01:00:00Z'
+    WHERE id = 'proposal-1'
+    """
+)
+expect_integrity_error(
+    "UPDATE rw_proposals SET accepted_version = 2 WHERE id = 'proposal-1'"
+)
 db.execute(
     """
     INSERT INTO rw_invoices
@@ -247,6 +269,77 @@ db.execute(
     VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     """,
     ("audit-1", "agent", "research-agent", "prospect.observed", "prospect", "prospect-1", "correlation-1", "2026-12-25T00:00:00Z"),
+)
+
+# Commercial gates: partial/unverified payments cannot unlock paid status or delivery.
+expect_integrity_error(
+    "UPDATE rw_invoices SET status = 'paid' WHERE id = 'invoice-1'"
+)
+expect_integrity_error(
+    "UPDATE rw_payments SET status = 'verified' WHERE id = 'payment-1'"
+)
+db.execute(
+    """
+    UPDATE rw_payments
+    SET status = 'verified', verified_by = 'finance-1',
+        verified_at = '2026-12-25T02:00:00Z',
+        evidence_reference = 'finance-record://payment-1'
+    WHERE id = 'payment-1'
+    """
+)
+db.execute(
+    """
+    UPDATE rw_payments
+    SET status = 'verified', verified_by = 'finance-1',
+        verified_at = '2026-12-25T02:01:00Z',
+        evidence_reference = 'finance-record://payment-2'
+    WHERE id = 'payment-2'
+    """
+)
+expect_integrity_error(
+    "UPDATE rw_invoices SET status = 'paid' WHERE id = 'invoice-1'"
+)
+db.execute(
+    """
+    INSERT INTO rw_payments
+      (id, invoice_id, amount_minor, currency, idempotency_key, created_at,
+       status, verified_by, verified_at, evidence_reference)
+    VALUES (?, ?, ?, ?, ?, ?, 'verified', ?, ?, ?)
+    """,
+    ("payment-3", "invoice-1", 8500000, "NGN", "manual-payment-3",
+     "2026-12-25T02:02:00Z", "finance-1", "2026-12-25T02:02:00Z",
+     "finance-record://payment-3"),
+)
+db.execute("UPDATE rw_invoices SET status = 'paid' WHERE id = 'invoice-1'")
+db.execute(
+    "UPDATE rw_website_jobs SET payment_gate_status = 'satisfied' WHERE id = 'website-job-1'"
+)
+# Exceptions require a separate approval audit record bound to the exact job.
+db.execute(
+    """
+    INSERT INTO rw_website_jobs
+      (id, prospect_id, proposal_id, proposal_version, brief_json,
+       template_key, template_version, created_by, created_at, updated_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    """,
+    ("website-job-exception", "prospect-1", "proposal-1", 1, "{}", "salon-booking", "v1", "operator-1", "2026-12-25T02:03:00Z", "2026-12-25T02:03:00Z"),
+)
+expect_integrity_error(
+    "UPDATE rw_website_jobs SET payment_gate_status = 'exception_approved' WHERE id = 'website-job-exception'"
+)
+db.execute(
+    """
+    INSERT INTO rw_audit_events
+      (id, actor_type, actor_id, action, entity_type, entity_id,
+       correlation_id, approval_reference, created_at)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    """,
+    ("audit-payment-exception", "human", "owner-1", "payment_gate.exception_approved",
+     "website_job", "website-job-exception", "correlation-payment-exception",
+     "approval://owner/one-time-exception", "2026-12-25T02:04:00Z"),
+)
+db.execute(
+    "UPDATE rw_website_jobs SET payment_gate_status = 'exception_approved' WHERE id = 'website-job-exception'"
 )
 
 def expect_integrity_error(statement, parameters=()):
