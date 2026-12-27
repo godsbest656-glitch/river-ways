@@ -79,6 +79,17 @@ Do not infer status from branch names, previous reports or the existence of a UI
 | RW-U-407 | Agent work is independently evaluated | evaluator runs and evidence | no self-certification | evaluator fixtures and end-to-end tests | not_started |
 | RW-U-408 | Operator can inspect platform health | job health, errors, queue depth, integration state | no simulated data | monitoring and incident drills | not_started |
 
+## P5 — Resource intelligence and accelerated engineering
+
+| ID | User outcome / capability | Required records or interfaces | Controls | Acceptance evidence | Initial status |
+|---|---|---|---|---|---|
+| RW-U-501 | Team can discover reusable resources for a validated requirement | resource registry, upstream URLs, capability mappings | discovery is not adoption; exact source provenance | registry integrity tests and source review | in_progress |
+| RW-U-502 | Team can evaluate resources before adoption | licence, maintenance, security, integration, cost and exit assessments | unknown is not pass; no unapproved recurring cost | evidence-backed evaluation record and risk review | not_started |
+| RW-U-503 | Team can choose reuse, integration or custom build rationally | build-versus-reuse decision, alternatives, effort estimates | reuse existing capability first; record why custom work is necessary | decision record with comparative effort and risk | not_started |
+| RW-U-504 | Team can integrate resources without creating lock-in or duplicate systems | adapters, version pins, data contracts, ownership and exit plan | one source of truth; least privilege; reversible integration | integration tests, export/rollback test and dependency review | not_started |
+| RW-U-505 | Team can measure whether resource reuse accelerates delivery | implementation effort, integration effort, time-to-capability, defects and operating cost | measure actuals; do not claim estimated savings as achieved | completed work-package evidence and post-implementation review | not_started |
+| RW-U-506 | Team can reuse established protocols and standards consistently | protocol/standard catalogue, version and conformance evidence | choose by interoperability need; no protocol adoption by trend | contract tests and documented conformance decision | not_started |
+
 ## Implementation mapping rules
 
 Every implementation task must reference one or more requirement IDs. Every API route, migration, workflow, agent tool and UI surface must declare:
