@@ -85,14 +85,34 @@ export async function verifyAccessToken(token, config, options = {}) {
 
   const header = decodeJsonPart(parts[0]);
   const claims = decodeJsonPart(parts[1]);
-  if (!header || header.alg !== "RS256" || typeof header.kid !== "string") {
+  if (
+    !header || header.alg !== "RS256" || typeof header.kid !== "string" ||
+    header.crit !== undefined || header.b64 === false
+  ) {
     throw new Error("Unsupported token");
   }
 
-  const jwk = keys.find((key) =>
-    key && key.kid === header.kid && key.kty === "RSA" && (!key.use || key.use === "sig") &&
-    (!key.alg || key.alg === "RS256")
-  );
+  const jwk = keys.find((key) => {
+    if (
+      !key || key.kid !== header.kid || key.kty !== "RSA" ||
+      (key.use !== undefined && key.use !== "sig") ||
+      (key.alg !== undefined && key.alg !== "RS256") ||
+      (key.key_ops !== undefined && (!Array.isArray(key.key_ops) || !key.key_ops.includes("verify"))) ||
+      typeof key.n !== "string" || typeof key.e !== "string"
+    ) return false;
+
+    try {
+      const modulus = decodeBase64Url(key.n);
+      const firstByte = modulus[0] ?? 0;
+      const leadingBits = firstByte === 0 ? 0 : 32 - Math.clz32(firstByte);
+      const modulusBits = (modulus.length - 1) * 8 + leadingBits;
+      const exponent = decodeBase64Url(key.e);
+      return modulusBits >= 2048 &&
+        exponent.length === 3 && exponent[0] === 1 && exponent[1] === 0 && exponent[2] === 1;
+    } catch {
+      return false;
+    }
+  });
   if (!jwk) throw new Error("Signing key not found");
 
   const signatureValid = await cryptoImpl.subtle.verify(
