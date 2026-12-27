@@ -205,3 +205,71 @@ test("rejects critical or unencoded JWT header extensions", async (t) => {
     });
   }
 });
+
+
+test("refreshes the team's JWKS once when a token presents a rotated key id", async () => {
+  const oldKeys = await setup();
+  const rotatedKeys = await setup();
+  const rotatedJwk = { ...rotatedKeys.jwk, kid: "rotated-key" };
+  const token = await createToken(rotatedKeys.pair, {}, { kid: "rotated-key" });
+  const teamDomain = "https://rotation-test.cloudflareaccess.com";
+  let fetchCount = 0;
+
+  const result = await authenticateCloudflareAccess(
+    new Request("https://example.com/api/operator/health", {
+      headers: { "cf-access-jwt-assertion": token },
+    }),
+    {
+      CF_ACCESS_TEAM_DOMAIN: teamDomain,
+      CF_ACCESS_AUD: audience,
+      OPERATOR_EMAILS: email,
+    },
+    {
+      nowMs: nowMs + 10_000,
+      cryptoImpl: webcrypto,
+      fetchImpl: async () => {
+        fetchCount += 1;
+        return new Response(JSON.stringify({
+          keys: fetchCount === 1 ? [oldKeys.jwk] : [rotatedJwk],
+        }), { headers: { "content-type": "application/json" } });
+      },
+    }
+  );
+
+  assert.equal(result.ok, true);
+  assert.deepEqual(result.identity, { email });
+  assert.equal(fetchCount, 2);
+});
+
+test("fails closed when the configured team's JWKS endpoint is unavailable or malformed", async (t) => {
+  for (const [label, response] of [
+    ["unavailable endpoint", new Response("unavailable", { status: 503 })],
+    ["malformed key set", new Response(JSON.stringify({ keys: [] }), {
+      headers: { "content-type": "application/json" },
+    })],
+  ]) {
+    await t.test(label, async () => {
+      const { pair } = await setup();
+      const token = await createToken(pair);
+      const teamDomain = `https://jwks-${label.replace(/[^a-z]+/gi, "-").toLowerCase()}.cloudflareaccess.com`;
+      const result = await authenticateCloudflareAccess(
+        new Request("https://example.com/api/operator/health", {
+          headers: { "cf-access-jwt-assertion": token },
+        }),
+        {
+          CF_ACCESS_TEAM_DOMAIN: teamDomain,
+          CF_ACCESS_AUD: audience,
+          OPERATOR_EMAILS: email,
+        },
+        {
+          nowMs: nowMs + 20_000,
+          cryptoImpl: webcrypto,
+          fetchImpl: async () => response,
+        }
+      );
+      assert.equal(result.ok, false);
+      assert.equal(result.response.status, 403);
+      assert.equal(result.response.headers.get("cache-control"), "no-store");
+    });
+  }
+});
