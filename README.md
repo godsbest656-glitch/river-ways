@@ -1,6 +1,6 @@
-# Riverwayse Website
+# River Ways website
 
-A responsive, conversion-focused agency website built with React and Vite. It introduces Riverwayse's demand-led growth approach, services, Demand Intelligence workflow, operating method, FAQs and consultation brief.
+A responsive, conversion-focused agency website built with React and Vite. It introduces River Ways' Creative Demand Engineering approach, services, Demand Intelligence workflow, operating method, FAQs and consultation brief.
 
 ## Run locally
 
@@ -23,7 +23,7 @@ npm run preview
 - `index.html` — metadata, social sharing tags and Organization JSON-LD.
 - `public/robots.txt` and `public/sitemap.xml` — initial crawler files.
 - `netlify.toml` — SPA fallback and baseline response security headers.
-- `docs/ARCHITECTURE.md` — architecture and future integration plan.
+- `docs/ARCHITECTURE.md` — architecture and future integration plan.\n- `docs/DESIGN-REFERENCE-IMPLEMENTATION.md` — design reference decisions and their implementation.
 
 ## Before production launch
 
@@ -32,7 +32,7 @@ npm run preview
 3. Add a privacy notice and consent-aware analytics only after selecting relevant providers.
 4. Replace the mailto flow with a secured server-side form endpoint if direct submission, spam protection, storage or CRM integration is required.
 5. Test CSP and security headers on the actual hosting provider.
-6. Review all claims, service descriptions, imagery and brand details with Riverwayse.
+6. Review all claims, service descriptions, imagery and brand details with River Ways.
 7. Run CI and accessibility/performance checks on the deployment preview.
 
 ## Current scope
