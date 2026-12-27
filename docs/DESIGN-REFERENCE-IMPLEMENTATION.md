@@ -34,3 +34,16 @@ These references are sources of design study, not assets to copy.
 - Do not fabricate client logos, testimonials, case studies, results or guarantees.
 - The current repository's contact flow is mailto-based. Do not claim server-side submission or CRM integration until a backend endpoint is present and verified.
 - Do not deploy or merge this branch without explicit approval.
+
+
+## QA pass — 27 December 2026
+
+- GitHub Actions build check passed on the initial implementation and on the enquiry/privacy-copy corrections. A further build check is running for the latest original-artwork changes.
+- Static source review confirms a skip link, main landmark, labelled navigation, expanded-state mobile menu, labelled form fields, decorative image treatment hidden from assistive technology, visible focus styling and reduced-motion rules.
+- All internal fragment links resolve to an element ID in the current page.
+- The form is explicitly a `mailto:` draft handoff, not a server-side submission. Copy and button text now describe that accurately.
+- Removed the unpublished `/privacy/` route link rather than exposing a dead link. A complete, owner-approved privacy notice remains a launch requirement.
+- Replaced generic remote Unsplash service photos with original CSS/SVG-inspired River Ways artwork. Removed the unverified stock image from social metadata.
+- A branded Open Graph/social preview image still needs to be created from approved River Ways artwork.
+- No browser-rendered preview, screen-reader session, keyboard-only test, 400% zoom test, or Lighthouse run has been completed in this pass. These remain required before production approval.
+- No merge or deployment has been performed.
