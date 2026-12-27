@@ -62,6 +62,8 @@ jobs:
         run: npm run test:agents
       - name: Test resource intelligence registry
         run: npm run test:resources
+      - name: Test revenue workflow qualification
+        run: npm run test:revenue
       - name: Validate resource intelligence registry
         run: npm run validate:resources
       - name: Validate public portfolio data
