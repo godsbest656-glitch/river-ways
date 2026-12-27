@@ -497,7 +497,7 @@ export default function App() {
               {formError ? <p className="form-error" role="alert">{formError}</p> : null}
               {formSuccess ? <p className="form-success" role="status">{formSuccess}</p> : null}
               <button className="button button-primary form-submit" type="submit" disabled={isSubmitting}>{isSubmitting ? 'Sending your brief…' : 'Prepare my enquiry'} <ArrowRight size={17} /></button>
-              <p className="form-note">This form prepares an email draft on your device; it does not submit or store your information. Please do not include passwords, payment details or other sensitive information. See our <a href="/privacy/">privacy notice</a>.</p>
+              <p className="form-note">This form prepares an email draft on your device; it does not submit or store your information. Please do not include passwords, payment details or other sensitive information.</p>
             </form>
           </div>
         </section>
@@ -512,7 +512,6 @@ export default function App() {
         <div className="container footer-bottom">
           <span>© {new Date().getFullYear()} River Ways. All rights reserved.</span>
           <span>Find the current. Shape what follows.</span>
-          <a href="/privacy/">Privacy</a>
           <a href="mailto:akinsify0511@gmail.com">Contact</a>
         </div>
       </footer>
