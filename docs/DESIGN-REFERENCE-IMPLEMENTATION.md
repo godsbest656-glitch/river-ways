@@ -38,12 +38,13 @@ These references are sources of design study, not assets to copy.
 
 ## QA pass — 27 December 2026
 
-- GitHub Actions build check passed on the initial implementation and on the enquiry/privacy-copy corrections. A further build check is running for the latest original-artwork changes.
+- GitHub Actions build check passed for the latest original-artwork commit (`a837489`). A Playwright browser-smoke-test harness has since been added to the feature branch; its first CI run is pending.
 - Static source review confirms a skip link, main landmark, labelled navigation, expanded-state mobile menu, labelled form fields, decorative image treatment hidden from assistive technology, visible focus styling and reduced-motion rules.
 - All internal fragment links resolve to an element ID in the current page.
 - The form is explicitly a `mailto:` draft handoff, not a server-side submission. Copy and button text now describe that accurately.
 - Removed the unpublished `/privacy/` route link rather than exposing a dead link. A complete, owner-approved privacy notice remains a launch requirement.
 - Replaced generic remote Unsplash service photos with original CSS/SVG-inspired River Ways artwork. Removed the unverified stock image from social metadata.
 - A branded Open Graph/social preview image still needs to be created from approved River Ways artwork.
-- No browser-rendered preview, screen-reader session, keyboard-only test, 400% zoom test, or Lighthouse run has been completed in this pass. These remain required before production approval.
+- Playwright smoke coverage now checks the proposition and key sections, Demand Intelligence tab state, invalid enquiry handling, mobile navigation, FAQ keyboard disclosure and horizontal overflow at five viewport widths. These automated checks do not replace manual screen-reader testing, full keyboard review, 400% zoom or Lighthouse.
+- The repository workflow runs the built site locally in Chromium; it does not publish a shareable preview. A branch-only hosting preview still requires owner-authorised hosting credentials/configuration.
 - No merge or deployment has been performed.
