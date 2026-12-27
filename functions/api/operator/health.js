@@ -11,15 +11,13 @@ export async function onRequestGet({ data }) {
   });
 }
 
-export async function onRequest({ request }) {
-  if (request.method !== "GET") {
-    return new Response(JSON.stringify({ ok: false, error: "method_not_allowed" }), {
-      status: 405,
-      headers: {
-        "allow": "GET",
-        "content-type": "application/json; charset=utf-8",
-        "cache-control": "no-store",
-      },
-    });
-  }
+export async function onRequest() {
+  return new Response(JSON.stringify({ ok: false, error: "method_not_allowed" }), {
+    status: 405,
+    headers: {
+      "allow": "GET",
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+    },
+  });
 }
