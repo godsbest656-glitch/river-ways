@@ -8,24 +8,18 @@ import {
 const services = [
   {
     number: '01', kind: 'featured', icon: Target,
-    image: 'https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=1100&q=78',
-    imageAlt: 'A team working together around a strategy table',
     title: 'Creative Demand Engineering',
     description: 'Connect commercial strategy, creative direction and growth systems around one clear path from attention to action.',
     tags: ['Growth strategy', 'Demand architecture', 'Go-to-market']
   },
   {
     number: '02', kind: 'featured', icon: Layers3,
-    image: 'https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=1100&q=78',
-    imageAlt: 'A carefully composed digital interface on a workstation',
     title: 'Websites & Digital Experiences',
     description: 'Build useful, distinctive digital experiences that explain your value, earn trust and make the next step easier.',
     tags: ['Web design', 'Digital products', 'CRO']
   },
   {
     number: '03', kind: 'featured', icon: Search,
-    image: 'https://images.unsplash.com/photo-1460925895917-af0d2a3f6e4d?auto=format&fit=crop&w=1100&q=78',
-    imageAlt: 'A digital analytics interface showing business information',
     title: 'Search & AI Discovery',
     description: 'Make your business easier to find, understand and trust across search engines, local discovery and AI-powered answers.',
     tags: ['Technical SEO', 'GEO & AIO', 'Content architecture']
@@ -322,7 +316,7 @@ export default function App() {
                 const Icon = service.icon;
                 return (
                   <article className="service-feature" key={service.number}>
-                    <div className="service-image-wrap"><img src={service.image} srcSet={service.image.replace("w=1100", "w=520") + " 520w, " + service.image.replace("w=1100", "w=800") + " 800w, " + service.image + " 1100w"} sizes="(max-width: 600px) 100vw, (max-width: 1120px) 50vw, 33vw" alt={service.imageAlt} loading="lazy" decoding="async" /><span className="service-image-index">{service.number} / CAPABILITY</span></div>
+                    <div className={"service-image-wrap service-artwork service-artwork-" + service.number} aria-hidden="true"><span className="artwork-orbit artwork-orbit-one" /><span className="artwork-orbit artwork-orbit-two" /><span className="artwork-current" /><div className="artwork-core"><Icon size={54} strokeWidth={1.2} /></div><span className="service-image-index">{service.number} / CAPABILITY</span></div>
                     <div className="service-feature-copy">
                       <div className="service-icon"><Icon size={20} strokeWidth={1.7} /></div>
                       <h3>{service.title}</h3><p>{service.description}</p>
