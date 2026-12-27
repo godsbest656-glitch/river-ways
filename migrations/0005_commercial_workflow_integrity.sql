@@ -36,6 +36,37 @@ BEGIN
   SELECT RAISE(ABORT, 'proposal acceptance requires the current immutable version and attributable acceptance');
 END;
 
+CREATE TRIGGER IF NOT EXISTS rw_accepted_proposal_current_version_is_immutable
+BEFORE UPDATE OF current_version ON rw_proposals
+WHEN OLD.status = 'accepted' AND NEW.current_version <> OLD.current_version
+BEGIN
+  SELECT RAISE(ABORT, 'accepted proposal version is immutable');
+END;
+
+CREATE TRIGGER IF NOT EXISTS rw_accepted_proposal_version_content_is_immutable
+BEFORE UPDATE ON rw_proposal_versions
+WHEN EXISTS (
+  SELECT 1 FROM rw_proposals p
+  WHERE p.id = OLD.proposal_id
+    AND p.status = 'accepted'
+    AND p.accepted_version = OLD.version
+)
+BEGIN
+  SELECT RAISE(ABORT, 'accepted proposal content is immutable');
+END;
+
+CREATE TRIGGER IF NOT EXISTS rw_accepted_proposal_version_cannot_be_deleted
+BEFORE DELETE ON rw_proposal_versions
+WHEN EXISTS (
+  SELECT 1 FROM rw_proposals p
+  WHERE p.id = OLD.proposal_id
+    AND p.status = 'accepted'
+    AND p.accepted_version = OLD.version
+)
+BEGIN
+  SELECT RAISE(ABORT, 'accepted proposal content cannot be deleted');
+END;
+
 CREATE TRIGGER IF NOT EXISTS rw_proposal_accepted_version_is_immutable
 BEFORE UPDATE OF accepted_version ON rw_proposals
 WHEN OLD.status = 'accepted' AND NEW.accepted_version <> OLD.accepted_version
