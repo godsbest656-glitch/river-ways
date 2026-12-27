@@ -34,7 +34,9 @@ function isHttpUrl(value) {
 }
 
 function hasEvidence(resource, kind) {
-  return resource.evidence.some((item) => item.kind === kind && isHttpUrl(item.ref) && !Number.isNaN(Date.parse(item.recordedAt)));
+  return Array.isArray(resource.evidence) && resource.evidence.some((item) =>
+    item && item.kind === kind && isHttpUrl(item.ref) && !Number.isNaN(Date.parse(item.recordedAt))
+  );
 }
 
 export function evaluateResource(resource) {
