@@ -191,6 +191,13 @@ db.execute(
     """,
     ("suppression-1", "prospect-1", "whatsapp", "hashed-recipient", "test", "operator", "2026-12-25T00:00:00Z"),
 )
+def expect_integrity_error(statement, parameters=()):
+    try:
+        db.execute(statement, parameters)
+    except sqlite3.IntegrityError:
+        return
+    raise SystemExit(f"Expected a CHECK, UNIQUE, or foreign-key constraint to reject: {statement}")
+
 db.execute(
     """
     INSERT INTO rw_proposals (id, prospect_id, created_by, created_at, updated_at)
@@ -384,7 +391,7 @@ expect_integrity_error(
 )
 
 print(
-    "Validated 4 D1 migrations, "
+    "Validated 5 D1 migrations, "
     f"{len(required_columns)} required lead columns, "
     f"{len(required_indexes)} indexes, 2 triggers, the ops_open_leads view, "
     "default values, follow-up overdue logic, revenue-engine tables, partial manual payments, provider-reference uniqueness, idempotency, foreign keys and CHECK constraints."
