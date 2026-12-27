@@ -94,7 +94,7 @@ export function validateResourceRegistry(registry) {
     if (!RESOURCE_KINDS.has(resource.kind)) errors.push(`${prefix}.kind is invalid`);
     if (!isHttpUrl(resource.sourceUrl)) errors.push(`${prefix}.sourceUrl must be an HTTP(S) URL`);
     if (!Array.isArray(resource.capabilityIds) || resource.capabilityIds.length === 0 ||
-        resource.capabilityIds.some((id) => typeof id !== "string" || !/^RW-U-\\d{3}$/.test(id))) {
+        resource.capabilityIds.some((id) => typeof id !== "string" || !/^RW-U-\d{3}$/.test(id))) {
       errors.push(`${prefix}.capabilityIds must contain River Ways capability IDs`);
     }
     if (!DECISIONS.has(resource.decision)) errors.push(`${prefix}.decision is invalid`);
