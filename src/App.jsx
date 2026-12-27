@@ -199,7 +199,7 @@ export default function App() {
       '\n\nContext:\n' + (form.details || 'Not provided')
     );
     window.location.href = 'mailto:akinsify0511@gmail.com?subject=' + subject + '&body=' + body;
-    setFormSuccess('Your email app should open with your project brief. Review it and send the email to complete your enquiry.');
+    setFormSuccess('If your email app opened, review the prepared message and send it. If it did not, email us directly using the link above.');
     setIsSubmitting(false);
   }
 
@@ -496,8 +496,8 @@ export default function App() {
               <label>Anything we should know? <span className="optional">(optional)</span><textarea name="details" value={form.details} onChange={updateForm} rows="4" placeholder="Share a little context about the challenge or opportunity." /></label>
               {formError ? <p className="form-error" role="alert">{formError}</p> : null}
               {formSuccess ? <p className="form-success" role="status">{formSuccess}</p> : null}
-              <button className="button button-primary form-submit" type="submit" disabled={isSubmitting}>{isSubmitting ? 'Sending your brief…' : 'Send my enquiry'} <ArrowRight size={17} /></button>
-              <p className="form-note">Your brief is sent securely to River Ways. Please do not include passwords, payment details or other sensitive information. See our <a href="/privacy/">privacy notice</a>.</p>
+              <button className="button button-primary form-submit" type="submit" disabled={isSubmitting}>{isSubmitting ? 'Sending your brief…' : 'Prepare my enquiry'} <ArrowRight size={17} /></button>
+              <p className="form-note">This form prepares an email draft on your device; it does not submit or store your information. Please do not include passwords, payment details or other sensitive information. See our <a href="/privacy/">privacy notice</a>.</p>
             </form>
           </div>
         </section>
