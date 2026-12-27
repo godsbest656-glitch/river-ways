@@ -13,9 +13,9 @@ test('home page exposes the approved proposition and primary sections', async ({
 test('Demand Intelligence tabs update the selected step', async ({ page }) => {
   await page.goto('/');
   const workflow = page.getByRole('group', { name: 'Demand Intelligence workflow' });
-  await workflow.getByRole('button', { name: /02 Strategy/ }).click();
-  await expect(page.getByRole('region', { name: 'Selected Demand Intelligence workflow step' })).toContainText('Find the direction.');
-  await expect(workflow.getByRole('button', { name: /02 Strategy/ })).toHaveAttribute('aria-pressed', 'true');
+  await workflow.getByRole('button', { name: /02 Qualify/ }).click();
+  await expect(page.getByRole('region', { name: 'Selected Demand Intelligence workflow step' })).toContainText('Separate intent from noise.');
+  await expect(workflow.getByRole('button', { name: /02 Qualify/ })).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('enquiry form explains invalid input without navigating away', async ({ page }) => {
