@@ -23,7 +23,8 @@ npm run preview
 - `index.html` — metadata, social sharing tags and Organization JSON-LD.
 - `public/robots.txt` and `public/sitemap.xml` — initial crawler files.
 - `netlify.toml` — SPA fallback and baseline response security headers.
-- `docs/ARCHITECTURE.md` — architecture and future integration plan.\n- `docs/DESIGN-REFERENCE-IMPLEMENTATION.md` — design reference decisions and their implementation.
+- `docs/ARCHITECTURE.md` — architecture and future integration plan.
+- `docs/DESIGN-REFERENCE-IMPLEMENTATION.md` — design reference decisions and their implementation.
 
 ## Before production launch
 
