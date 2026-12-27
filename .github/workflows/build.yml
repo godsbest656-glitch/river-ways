@@ -1,4 +1,4 @@
-name: Build check
+name: Build and agency foundation checks
 on:
   push:
     branches: [main]
@@ -9,8 +9,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
       - run: npm install
-      - run: npm run build
+      - name: Verify resource and revenue foundation
+        run: npm run test:agency-foundation
+      - name: Build website
+        run: npm run build
