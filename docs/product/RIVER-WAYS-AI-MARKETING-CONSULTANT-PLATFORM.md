@@ -209,3 +209,26 @@ The first release is useful when a real business can:
 - Authentication, billing and workspace ownership.
 - Hosting, database, object storage, email and observability choices.
 - Human review and service-delivery boundaries.
+
+
+## 12. Implementation status — 28 December 2026
+
+The following groundwork is present on the redesign feature branch:
+
+- Deterministic evidence validation and opportunity scoring/ranking domain modules.
+- A draft growth-plan domain module with date/horizon validation, editable task fields, task-state validation and protected approval requirements.
+- Workspace and business-profile domain validation, with permission checks scoped to the actor, organisation and workspace.
+- An interactive business-profile concept embedded in the public website. It validates required context in the browser and clearly identifies itself as a concept; it does not save data, crawl websites, connect analytics or generate diagnostic findings.
+- Unit and browser tests for the domain rules and the profile concept.
+
+This is not yet the Phase 1 MVP. There is no production authentication, database persistence, server-side authorisation, evidence ingestion, website crawler, diagnostic orchestration, report export or customer data storage. The front-end concept must not be represented as a live authenticated product.
+
+### Next implementation gates
+
+1. Agree initial customer segment and data/privacy requirements.
+2. Select and provision an isolated non-production data environment.
+3. Implement authentication and server-side tenant enforcement before storing customer records.
+4. Implement evidence intake with explicit source provenance and safe handling of untrusted page content.
+5. Connect diagnostic runs to validated evidence and opportunity scoring.
+6. Persist and export plans/reports with access-control and tenant-leakage tests.
+7. Complete accessibility, security and browser journey reviews before any production release.
