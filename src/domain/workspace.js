@@ -32,8 +32,9 @@ export function createWorkspace({ id, organisationId, name, createdAt }) {
  * Memberships are scoped to both organisation and workspace. A matching user
  * in a different tenant must never inherit access by user ID alone.
  */
-export function hasWorkspacePermission({ workspace, membership, permission }) {
+export function hasWorkspacePermission({ workspace, membership, userId, permission }) {
   if (!workspace || !membership || typeof permission !== "string") return false;
+  if (typeof userId !== "string" || !userId || membership.userId !== userId) return false;
   if (membership.workspaceId !== workspace.id) return false;
   if (membership.organisationId !== workspace.organisationId) return false;
   if (!membership.userId || !ROLES.has(membership.role)) return false;
