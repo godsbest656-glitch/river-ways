@@ -31,20 +31,24 @@ test("enforces both workspace and organisation membership scope", () => {
     workspaceId: "workspace-001",
     role: "member"
   };
-  assert.equal(hasWorkspacePermission({ workspace, membership: member, permission: "workspace:read" }), true);
-  assert.equal(hasWorkspacePermission({ workspace, membership: member, permission: "members:manage" }), false);
+  assert.equal(hasWorkspacePermission({ workspace, membership: member, userId: "user-001", permission: "workspace:read" }), true);
+  assert.equal(hasWorkspacePermission({ workspace, membership: member, userId: "someone-else", permission: "workspace:read" }), false);
+  assert.equal(hasWorkspacePermission({ workspace, membership: member, userId: "user-001", permission: "members:manage" }), false);
   assert.equal(hasWorkspacePermission({
     workspace,
+    userId: "user-001",
     membership: { ...member, organisationId: "org-elsewhere" },
     permission: "workspace:read"
   }), false);
   assert.equal(hasWorkspacePermission({
     workspace,
+    userId: "user-001",
     membership: { ...member, workspaceId: "workspace-other" },
     permission: "workspace:read"
   }), false);
   assert.equal(hasWorkspacePermission({
     workspace,
+    userId: "user-001",
     membership: { ...member, role: "superuser" },
     permission: "workspace:read"
   }), false);
