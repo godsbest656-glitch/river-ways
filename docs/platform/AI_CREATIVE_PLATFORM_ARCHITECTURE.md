@@ -100,7 +100,7 @@ Never mutate an approved version in place. A revision creates a child version wi
 
 ## First implementation slice
 
-This branch adds the provider-neutral task contract and tests before connecting additional execution types. It deliberately does not enable model inference, add a provider dependency, create a public upload endpoint, spend money, publish assets or alter Cloudflare environments.
+This branch adds the provider-neutral task contract, capability-aware adapter registry and tests before connecting additional execution types. Adapters remain disabled until their local runtime, licensing, hardware and security gates are verified. The slice deliberately does not enable model inference, add a provider dependency, create a public upload endpoint, spend money, publish assets or alter Cloudflare environments.
 
 Next slices:
 
