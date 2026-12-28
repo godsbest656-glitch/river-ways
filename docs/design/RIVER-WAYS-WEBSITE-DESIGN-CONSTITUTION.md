@@ -1,8 +1,8 @@
 # River Ways Website Design Constitution
 
 **Document ID:** RW-WEB-DS-001  
-**Version:** 1.0  
-**Scope:** River Ways agency website only. Avenize is a separate product and brand.
+**Version:** 1.1  
+**Scope:** River Ways public website and future AI marketing consultant platform interfaces. Avenize is a separate product and brand.
 
 ## Brand and proposition
 The website expresses **SHAPED CURRENT**: a cinematic, creative, dimensional and interactive experience grounded in the River Ways river/current metaphor. The lead proposition is **We engineer demand.** The identity uses a sea-sky blue palette, editorial typography, connected pathways and controlled ambient light. Do not import Avenize's forest, parchment, emerald or gold palette.
@@ -31,6 +31,13 @@ The website expresses **SHAPED CURRENT**: a cinematic, creative, dimensional and
 - Use semantic landmarks, labelled controls, keyboard access, visible focus, readable contrast, responsive text and accessible form feedback.
 - Test narrow mobile, tablet, laptop and wide desktop layouts; prevent horizontal overflow.
 - Manual screen-reader and 400% zoom checks remain explicit release gates until evidence is recorded.
+
+## Product interface extension
+- Carry the SHAPED CURRENT identity into the authenticated consultant workspace without making the product UI a marketing landing page.
+- Prioritise information hierarchy, evidence provenance, readable reports, clear status, accessible data tables and task-oriented navigation.
+- Use the eight-point rhythm and shared typography/palette tokens; reserve ambient effects and glass for restrained emphasis.
+- Product controls must communicate permissions, data freshness, AI-generated status, confidence, approval requirements and action outcomes.
+- Never represent planned integrations or unimplemented AI capabilities as live product features.
 
 ## Performance and release
 - Prefer CSS/SVG and existing React capabilities over unnecessary runtime dependencies.
