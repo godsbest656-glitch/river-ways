@@ -14,6 +14,8 @@ jobs:
           node-version: 20
       - run: npm install
       - run: npm run check
+      - name: Verify platform SQLite schema and tenant isolation
+        run: python3 -m unittest discover -s tests/schema -p 'test_*.py'
       - name: Install Playwright test runner
         run: npm install --no-save @playwright/test
       - name: Install Chromium
