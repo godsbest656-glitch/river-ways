@@ -55,3 +55,18 @@ test("indexes support tenant-scoped membership, evidence and audit queries", () 
 test("migration does not introduce credential or secret storage", () => {
   assert.doesNotMatch(migration, /password_hash|refresh_token|access_token|api_secret/i);
 });
+
+test("workspace members and mutating actors must belong to the same organisation", () => {
+  assert.match(
+    migration,
+    /FOREIGN KEY \(organisation_id, user_id\)\s+REFERENCES organisation_memberships\(organisation_id, user_id\)/i
+  );
+  assert.match(
+    migration,
+    /FOREIGN KEY \(organisation_id, actor_user_id\)\s+REFERENCES organisation_memberships\(organisation_id, user_id\)/i
+  );
+  assert.match(
+    migration,
+    /FOREIGN KEY \(organisation_id, created_by\)\s+REFERENCES organisation_memberships\(organisation_id, user_id\)/i
+  );
+});
