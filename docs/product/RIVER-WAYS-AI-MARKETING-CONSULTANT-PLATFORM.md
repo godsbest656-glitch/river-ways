@@ -224,7 +224,9 @@ The following groundwork is present on the redesign feature branch:
 - An interactive business-profile concept embedded in the public website. It validates required context in the browser and clearly identifies itself as a concept; it does not save data, crawl websites, connect analytics or generate diagnostic findings.
 - Unit and browser tests for the domain rules and the profile concept.
 
-This is not yet the Phase 1 MVP. There is no production authentication, database persistence, server-side authorisation, evidence ingestion, website crawler, diagnostic orchestration, report export or customer data storage. The front-end concept must not be represented as a live authenticated product.
+A D1-compatible server repository boundary is now implemented for tenant-scoped workspace access, business-profile reads/upserts and evidence metadata registration. Mutations write audit events in the same D1 batch; active organisation/workspace membership is checked and viewer writes are denied. The repository requires a verified server-side actor ID and is not wired to an HTTP handler or database binding.
+
+This is not yet the Phase 1 MVP. There is no production authentication or HTTP API, provisioned database or binding, evidence byte storage/ingestion, website crawler, diagnostic orchestration, report export or live customer data storage. The front-end concept must not be represented as a live authenticated product.
 
 ### Next implementation gates
 
