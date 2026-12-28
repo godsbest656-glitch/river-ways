@@ -100,3 +100,11 @@ test('mobile navigation closes with Escape and returns focus to its toggle', asy
   await expect(page.getByRole('button', { name: 'Open navigation' })).toHaveAttribute('aria-expanded', 'false');
   await expect(toggle).toBeFocused();
 });
+
+
+test('public document metadata contains no local-environment release marker', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('meta[name="river-ways-release"]')).toHaveCount(0);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /River Ways/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://riverwayse.com/');
+});
