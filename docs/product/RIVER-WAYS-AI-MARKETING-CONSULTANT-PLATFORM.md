@@ -215,6 +215,8 @@ The first release is useful when a real business can:
 
 The following groundwork is present on the redesign feature branch:
 
+- Evidence intake metadata contracts for public URL sources, bounded uploads/exports and manual notes, including provenance, digest metadata, pending-review status and an explicit untrusted-content boundary. This remains a pure domain module; no endpoint, file storage, crawler or parser is connected.
+
 - Deterministic evidence validation and opportunity scoring/ranking domain modules.
 - A draft growth-plan domain module with date/horizon validation, editable task fields, task-state validation and protected approval requirements.
 - Workspace and business-profile domain validation, with permission checks scoped to the actor, organisation and workspace.
