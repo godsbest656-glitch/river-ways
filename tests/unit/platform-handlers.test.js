@@ -116,3 +116,22 @@ test("requires explicit identity and exact origin configuration", () => {
     db: {}, authenticate: async () => ({ userId: "u" }), allowedOrigins: ["*"]
   }), /exact allowed/);
 });
+
+test("maps invalid evidence metadata to a validation response", async () => {
+  const { handler } = makeHarness({
+    repository: {
+      async saveEvidenceMetadata() {
+        const error = new Error("capturedAt must be a UTC ISO 8601 timestamp.");
+        error.code = "INVALID_EVIDENCE";
+        error.status = 422;
+        throw error;
+      }
+    }
+  });
+  const result = await handler(request("/api/platform/workspaces/ws-1/evidence", {
+    method: "POST",
+    body: { sourceType: "manual_note", title: "Notes", excerpt: "Details", capturedAt: "bad" }
+  }));
+  assert.equal(result.status, 422);
+  assert.equal((await result.json()).error.code, "INVALID_EVIDENCE");
+});
