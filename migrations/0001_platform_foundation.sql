@@ -151,3 +151,18 @@ CREATE INDEX idx_evidence_workspace_received ON evidence_items(workspace_id, rec
 CREATE INDEX idx_evidence_org_status ON evidence_items(organisation_id, status);
 CREATE INDEX idx_audit_workspace_time ON audit_events(workspace_id, occurred_at DESC);
 CREATE INDEX idx_audit_org_time ON audit_events(organisation_id, occurred_at DESC);
+
+
+-- Audit history is append-only at the database boundary. Corrections should be
+-- represented by a new event rather than rewriting historical records.
+CREATE TRIGGER audit_events_prevent_update
+BEFORE UPDATE ON audit_events
+BEGIN
+  SELECT RAISE(ABORT, 'audit_events are append-only');
+END;
+
+CREATE TRIGGER audit_events_prevent_delete
+BEFORE DELETE ON audit_events
+BEGIN
+  SELECT RAISE(ABORT, 'audit_events are append-only');
+END;
