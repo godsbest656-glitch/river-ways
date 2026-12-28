@@ -125,7 +125,24 @@ export default function App() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const updateForm = (event) => setForm((previous) => ({ ...previous, [event.target.name]: event.target.value }));
-  const closeMenu = () => setMenuOpen(false);
+  const closeMenu = () => {
+    setMenuOpen(false);
+    if (window.matchMedia('(max-width: 760px)').matches) {
+      document.querySelector('.menu-toggle')?.focus();
+    }
+  };
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const handleEscape = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        document.querySelector('.menu-toggle')?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleEscape);
+    return () => window.removeEventListener('keydown', handleEscape);
+  }, [menuOpen]);
 
   useEffect(() => {
     const elements = document.querySelectorAll('[data-reveal]');
