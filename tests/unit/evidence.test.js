@@ -97,7 +97,7 @@ test("rejects malformed timestamps, control characters and invalid digests", () 
   assert.match(result.errors.join(" "), /timestamp|control|sha256/);
 });
 
-test("does not accept a client-provided workspace substitution through the factory contract", () => {
+test("keeps tenant authorisation outside the pure metadata constructor", () => {
   const item = createEvidenceItem({ ...base, workspaceId: "workspace-other" });
   assert.equal(item.workspaceId, "workspace-other");
   // Tenant enforcement belongs to the authenticated server handler, not this
