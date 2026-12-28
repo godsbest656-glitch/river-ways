@@ -39,7 +39,7 @@ test('mobile navigation opens, navigates and closes', async ({ page }) => {
 });
 
 test('layout does not create horizontal overflow at key viewport widths', async ({ page }) => {
-  for (const width of [360, 390, 768, 1024, 1440]) {
+  for (const width of [320, 360, 390, 430, 768, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     const dimensions = await page.evaluate(() => ({
@@ -58,4 +58,33 @@ test('FAQ disclosure is keyboard-operable native details content', async ({ page
   await summary.focus();
   await page.keyboard.press('Enter');
   await expect(firstFaq).not.toHaveAttribute('open', '');
+});
+
+
+test('display typography uses the River Ways Raleway family consistently', async ({ page }) => {
+  await page.goto('/');
+  const type = await page.locator('h1 span').evaluate((element) => ({
+    heading: getComputedStyle(element).fontFamily,
+    emphasizedSection: getComputedStyle(document.querySelector('h2 em')).fontFamily,
+  }));
+  expect(type.heading.toLowerCase()).toContain('raleway');
+  expect(type.emphasizedSection.toLowerCase()).toContain('raleway');
+  expect(type.heading.toLowerCase()).not.toContain('newsreader');
+});
+
+test('current-field cards are keyboard operable and expose selection state', async ({ page }) => {
+  await page.goto('/');
+  const cards = page.locator('.current-card');
+  const strategy = cards.nth(1);
+  await strategy.focus();
+  await page.keyboard.press('Enter');
+  await expect(strategy).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.current-stage-footer')).toContainText('Choose where effort matters.');
+});
+
+test('reduced-motion preference disables decorative movement', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const motion = await page.locator('.ticker-track').evaluate((element) => getComputedStyle(element).animationName);
+  expect(motion).toBe('none');
 });
