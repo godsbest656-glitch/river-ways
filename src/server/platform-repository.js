@@ -208,13 +208,21 @@ export async function saveEvidenceMetadata({
   const receivedAt = timestamp(now());
   const evidenceId = identifier(idFactory, "Evidence ID");
   const auditId = identifier(idFactory, "Audit ID");
-  const item = registerEvidenceForWorkspace({
-    input: { ...input, id: evidenceId },
-    workspace,
-    membership,
-    userId,
-    receivedAt
-  });
+  let item;
+  try {
+    item = registerEvidenceForWorkspace({
+      input: { ...input, id: evidenceId },
+      workspace,
+      membership,
+      userId,
+      receivedAt
+    });
+  } catch (error) {
+    if (error instanceof TypeError || error instanceof RangeError) {
+      throw repositoryError(error.message, "INVALID_EVIDENCE", 422);
+    }
+    throw error;
+  }
   const title = item.title ||
     (item.provenance.url ? new URL(item.provenance.url).hostname : null) ||
     item.provenance.fileName ||
