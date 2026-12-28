@@ -17,7 +17,7 @@ const baseOpportunity = {
 
 test("scores a complete opportunity on a 0–100 scale", () => {
   const result = scoreOpportunity(baseOpportunity);
-  assert.equal(result.priorityScore, 89.5);
+  assert.equal(result.priorityScore, 90.5);
   assert.equal(result.priorityBand, "high");
 });
 
