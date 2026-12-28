@@ -105,6 +105,37 @@ class PlatformSchemaTests(unittest.TestCase):
                        'success', '2026-12-28T00:00:00Z')"""
         )
 
+    def test_audit_events_are_append_only(self):
+        self.db.execute(
+            """INSERT INTO audit_events
+               (id, organisation_id, event_type, subject_type, subject_id, outcome, occurred_at)
+               VALUES ('audit-immutable', 'org-a', 'workspace.created', 'workspace', 'workspace-a',
+                       'success', '2026-12-28T00:00:00Z')"""
+        )
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "append-only"):
+            self.db.execute(
+                "UPDATE audit_events SET outcome = 'failure' WHERE id = 'audit-immutable'"
+            )
+        with self.assertRaisesRegex(sqlite3.IntegrityError, "append-only"):
+            self.db.execute(
+                "DELETE FROM audit_events WHERE id = 'audit-immutable'"
+            )
+
+    def test_audit_corrections_can_be_recorded_as_new_events(self):
+        self.db.executemany(
+            """INSERT INTO audit_events
+               (id, organisation_id, event_type, subject_type, subject_id, outcome, occurred_at)
+               VALUES (?, 'org-a', ?, 'workspace', 'workspace-a', ?, ?)""",
+            [
+                ("audit-original", "workspace.updated", "failure", "2026-12-28T00:00:00Z"),
+                ("audit-correction", "audit.corrected", "success", "2026-12-28T00:01:00Z"),
+            ],
+        )
+        rows = self.db.execute(
+            "SELECT id FROM audit_events ORDER BY occurred_at"
+        ).fetchall()
+        self.assertEqual(rows, [("audit-original",), ("audit-correction",)])
+
 
 if __name__ == "__main__":
     unittest.main()
