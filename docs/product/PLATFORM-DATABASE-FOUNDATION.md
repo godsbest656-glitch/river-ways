@@ -10,7 +10,7 @@ Status: schema proposal committed on the agency redesign branch; not provisioned
 - organisation and workspace memberships;
 - workspaces and one business profile per workspace;
 - evidence metadata and provenance;
-- append-oriented audit events.
+- append-only audit events, protected by database triggers against update and delete.
 
 The schema is SQLite / Cloudflare D1 compatible and uses composite foreign keys so a workspace row cannot be referenced under a different organisation. It intentionally does not create authentication credentials, store integration secrets, fetch evidence URLs, or store uploaded file bytes.
 
