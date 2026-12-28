@@ -49,7 +49,9 @@ CREATE TABLE workspaces (
   updated_at TEXT NOT NULL,
   UNIQUE (id, organisation_id),
   FOREIGN KEY (organisation_id) REFERENCES organisations(id) ON DELETE RESTRICT,
-  FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE RESTRICT
+  FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE RESTRICT,
+  FOREIGN KEY (organisation_id, created_by)
+    REFERENCES organisation_memberships(organisation_id, user_id) ON DELETE RESTRICT
 ) STRICT;
 
 -- Workspace membership mirrors the runtime permission contract:
@@ -66,7 +68,9 @@ CREATE TABLE workspace_memberships (
   UNIQUE (workspace_id, user_id),
   FOREIGN KEY (workspace_id, organisation_id)
     REFERENCES workspaces(id, organisation_id) ON DELETE RESTRICT,
-  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE RESTRICT,
+  FOREIGN KEY (organisation_id, user_id)
+    REFERENCES organisation_memberships(organisation_id, user_id) ON DELETE RESTRICT
 ) STRICT;
 
 CREATE TABLE business_profiles (
@@ -90,7 +94,11 @@ CREATE TABLE business_profiles (
   FOREIGN KEY (workspace_id, organisation_id)
     REFERENCES workspaces(id, organisation_id) ON DELETE RESTRICT,
   FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE RESTRICT,
-  FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE RESTRICT
+  FOREIGN KEY (updated_by) REFERENCES users(id) ON DELETE RESTRICT,
+  FOREIGN KEY (organisation_id, created_by)
+    REFERENCES organisation_memberships(organisation_id, user_id) ON DELETE RESTRICT,
+  FOREIGN KEY (organisation_id, updated_by)
+    REFERENCES organisation_memberships(organisation_id, user_id) ON DELETE RESTRICT
 ) STRICT;
 
 CREATE TABLE evidence_items (
@@ -112,7 +120,9 @@ CREATE TABLE evidence_items (
   UNIQUE (id, workspace_id, organisation_id),
   FOREIGN KEY (workspace_id, organisation_id)
     REFERENCES workspaces(id, organisation_id) ON DELETE RESTRICT,
-  FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE RESTRICT
+  FOREIGN KEY (created_by) REFERENCES users(id) ON DELETE RESTRICT,
+  FOREIGN KEY (organisation_id, created_by)
+    REFERENCES organisation_memberships(organisation_id, user_id) ON DELETE RESTRICT
 ) STRICT;
 
 CREATE TABLE audit_events (
@@ -129,7 +139,9 @@ CREATE TABLE audit_events (
   FOREIGN KEY (organisation_id) REFERENCES organisations(id) ON DELETE RESTRICT,
   FOREIGN KEY (workspace_id, organisation_id)
     REFERENCES workspaces(id, organisation_id) ON DELETE RESTRICT,
-  FOREIGN KEY (actor_user_id) REFERENCES users(id) ON DELETE RESTRICT
+  FOREIGN KEY (actor_user_id) REFERENCES users(id) ON DELETE RESTRICT,
+  FOREIGN KEY (organisation_id, actor_user_id)
+    REFERENCES organisation_memberships(organisation_id, user_id) ON DELETE RESTRICT
 ) STRICT;
 
 CREATE INDEX idx_org_memberships_user ON organisation_memberships(user_id, status);
