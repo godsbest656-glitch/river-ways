@@ -112,6 +112,82 @@ function Eyebrow({ children, light = false }) {
   return <div className={'eyebrow ' + (light ? 'eyebrow-light' : '')}><span className="eyebrow-dot" />{children}</div>;
 }
 
+
+function PlatformPreview() {
+  const [profile, setProfile] = useState({ businessName: '', website: '', market: 'Nigeria', offer: '', audience: '', goal: 'Generate qualified enquiries' });
+  const [reviewed, setReviewed] = useState(false);
+  const [error, setError] = useState('');
+
+  function updateProfile(event) {
+    setProfile((previous) => ({ ...previous, [event.target.name]: event.target.value }));
+    setReviewed(false);
+  }
+
+  function reviewProfile(event) {
+    event.preventDefault();
+    if (!profile.businessName.trim() || !profile.offer.trim() || !profile.audience.trim()) {
+      setError('Add your business name, offer and audience to review this profile.');
+      setReviewed(false);
+      return;
+    }
+    if (profile.website.trim()) {
+      try {
+        const url = new URL(profile.website);
+        if (!['http:', 'https:'].includes(url.protocol)) throw new Error('Unsupported protocol');
+      } catch {
+        setError('Use a valid website address beginning with https:// or http://.');
+        setReviewed(false);
+        return;
+      }
+    }
+    setError('');
+    setReviewed(true);
+  }
+
+  return (
+    <section className="section platform-preview-section" id="platform-preview">
+      <div className="container">
+        <div className="platform-preview-heading">
+          <div><Eyebrow>Inside the River Ways platform</Eyebrow><h2>Start with the business.<br /><em>Not another prompt.</em></h2></div>
+          <p>A useful marketing recommendation begins with context: what you sell, who it serves, where you operate and what needs to change.</p>
+        </div>
+        <div className="platform-preview-shell">
+          <div className="platform-preview-sidebar">
+            <span className="platform-preview-brand"><span className="platform-preview-mark">RW</span> RIVER WAYS <small>GROWTH WORKSPACE</small></span>
+            <div className="platform-preview-nav">
+              <span className="is-selected"><i>01</i> Business profile</span>
+              <span><i>02</i> Evidence & diagnosis</span>
+              <span><i>03</i> Opportunities</span>
+              <span><i>04</i> Growth plan</span>
+            </div>
+            <p className="platform-preview-sidebar-note">A considered route from understanding to action.</p>
+          </div>
+          <div className="platform-preview-main">
+            <div className="platform-preview-topline"><span>WORKSPACE / BUSINESS CONTEXT</span><span className="preview-status"><i /> INTERACTIVE CONCEPT</span></div>
+            <div className="platform-preview-content">
+              <div className="platform-preview-intro"><span>STEP 01 — FOUNDATION</span><h3>Tell us about your business.</h3><p>This context helps organise a useful assessment. No marketing conclusions are generated from this form alone.</p></div>
+              <form className="platform-profile-form" onSubmit={reviewProfile} noValidate>
+                <label>Business name<input name="businessName" value={profile.businessName} onChange={updateProfile} placeholder="e.g. Northstar Foods" /></label>
+                <label>Website <span className="optional">Optional</span><input name="website" value={profile.website} onChange={updateProfile} placeholder="https://yourbusiness.com" inputMode="url" /></label>
+                <div className="platform-profile-row">
+                  <label>Primary market<input name="market" value={profile.market} onChange={updateProfile} placeholder="Country or region" /></label>
+                  <label>Primary growth goal<select name="goal" value={profile.goal} onChange={updateProfile}><option>Generate qualified enquiries</option><option>Improve conversion</option><option>Increase search visibility</option><option>Clarify positioning</option><option>Build a repeatable campaign system</option></select></label>
+                </div>
+                <label>What do you sell?<textarea name="offer" rows="2" value={profile.offer} onChange={updateProfile} placeholder="Describe your main product or service." /></label>
+                <label>Who do you serve?<textarea name="audience" rows="2" value={profile.audience} onChange={updateProfile} placeholder="Describe the customers you want to reach." /></label>
+                {error ? <p className="form-error" role="alert">{error}</p> : null}
+                <div className="platform-profile-actions"><span>Concept only · Nothing is uploaded or saved.</span><button className="button button-primary" type="submit">Review business context <ArrowRight size={16} /></button></div>
+              </form>
+              {reviewed ? <div className="platform-profile-result" role="status"><div><Check size={17} /> PROFILE DETAILS CHECKED</div><strong>{profile.businessName.trim()}</strong><p>{profile.offer.trim()} · {profile.audience.trim()}</p><span>Next: connect evidence before producing findings or recommendations.</span></div> : null}
+            </div>
+          </div>
+        </div>
+        <p className="platform-preview-disclaimer">This is an interactive front-end concept, not an authenticated product. It does not save data, crawl websites, connect analytics or generate diagnostic findings.</p>
+      </div>
+    </section>
+  );
+}
+
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeCurrent, setActiveCurrent] = useState(1);
@@ -472,6 +548,8 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        <PlatformPreview />
 
         <section className="contact-section section-dark reveal-section" id="contact" data-reveal>
           <div className="container contact-layout">
