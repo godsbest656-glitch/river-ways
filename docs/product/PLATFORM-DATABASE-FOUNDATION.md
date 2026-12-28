@@ -21,6 +21,7 @@ The schema is SQLite / Cloudflare D1 compatible and uses composite foreign keys 
 - Active membership status must be checked by the request handler in addition to the role permission map in `src/domain/workspace.js`.
 - Derive organisation and workspace IDs from server-resolved records, never from untrusted request payloads.
 - Keep every workspace-owned row tied to the same organisation with a composite foreign key.
+- Require workspace members, record creators and human audit actors to hold a membership in that same organisation; system audit events may have a null actor.
 - Use parameterised SQL and tenant-scoped reads and writes. The schema is defence in depth, not a substitute for request-level authorisation.
 
 ## Data handling
