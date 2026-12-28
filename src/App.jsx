@@ -303,6 +303,7 @@ export default function App() {
             <a href="#approach" onClick={closeMenu}>Approach</a>
             <a href="#services" onClick={closeMenu}>Capabilities</a>
             <a href="#intelligence" onClick={closeMenu}>Intelligence</a>
+            <a href="#platform-preview" onClick={closeMenu}>Platform concept</a>
             <a href="#principles" onClick={closeMenu}>Our thinking</a>
             <a className="nav-cta" href="#contact" onClick={closeMenu}>Start a conversation <ArrowUpRight size={15} /></a>
           </nav>
