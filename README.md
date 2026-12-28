@@ -39,3 +39,23 @@ npm run preview
 ## Current scope
 
 The Demand Intelligence section explains the workflow and user experience. Real-time global social listening, lead qualification, notifications and CRM follow-up require selected data sources, a backend, credentials and compliance review; these integrations are not represented as already connected.
+
+## Design system and browser QA
+
+The River Ways-specific design and interaction rules are documented in
+`docs/design/RIVER-WAYS-WEBSITE-DESIGN-CONSTITUTION.md`. Shared palette,
+spacing, typography, glass and ambient-light tokens are maintained in
+`src/styles.css` using the `--rw-*` namespace.
+
+Run the browser checks after installing the test runner and Chromium:
+
+```bash
+npm install --no-save @playwright/test
+npx playwright install chromium
+npx playwright test
+```
+
+The Playwright suite covers the main proposition and navigation, Demand
+Intelligence controls, enquiry validation, mobile navigation and focus
+restoration, FAQ keyboard operation, responsive overflow from 320px to
+1440px, Raleway usage and reduced-motion behaviour.
