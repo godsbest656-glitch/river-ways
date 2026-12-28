@@ -73,7 +73,7 @@ export function createGrowthPlan({ opportunities, startDate, horizonDays = 30 })
   });
 
   return {
-    title: "30-day growth plan",
+    title: `${horizonDays}-day growth plan`,
     startDate,
     endDate: addDays(startDate, horizonDays - 1),
     horizonDays,
