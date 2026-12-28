@@ -226,14 +226,18 @@ The following groundwork is present on the redesign feature branch:
 
 A D1-compatible server repository boundary is now implemented for tenant-scoped workspace access, business-profile reads/upserts and evidence metadata registration. Mutations write audit events in the same D1 batch; active organisation/workspace membership is checked and viewer writes are denied. The repository requires a verified server-side actor ID and is not wired to an HTTP handler or database binding.
 
-This is not yet the Phase 1 MVP. There is no production authentication or HTTP API, provisioned database or binding, evidence byte storage/ingestion, website crawler, diagnostic orchestration, report export or live customer data storage. The front-end concept must not be represented as a live authenticated product.
+A framework-neutral HTTP request adapter is now implemented in `src/server/platform-handlers.js` for profile reads/writes and evidence metadata registration. It requires an injected trusted authenticator, exact configured mutation origins, bounded streamed JSON bodies, and generic unexpected-error responses. Client-supplied actor, organisation and role values are not trusted. Unit tests cover these request boundaries. The adapter is not mounted as a public route and no identity provider is selected.
+
+This is not yet the Phase 1 MVP. There is no production authentication, mounted HTTP route, provisioned database or binding, evidence byte storage/ingestion, website crawler, diagnostic orchestration, report export or live customer data storage. The front-end concept must not be represented as a live authenticated product.
 
 ### Next implementation gates
 
 1. Agree initial customer segment and data/privacy requirements.
 2. Select and provision an isolated non-production data environment.
-3. Implement authentication and server-side tenant enforcement before storing customer records.
-4. Implement evidence intake with explicit source provenance and safe handling of untrusted page content.
-5. Connect diagnostic runs to validated evidence and opportunity scoring.
-6. Persist and export plans/reports with access-control and tenant-leakage tests.
-7. Complete accessibility, security and browser journey reviews before any production release.
+3. Select and configure a production-grade identity provider; inject verified principals into the request adapter and mount it only in an isolated preview environment.
+4. Provision an isolated non-production D1 database and binding, then add D1 integration tests for tenant isolation, concurrency and audit rollback.
+5. Implement evidence byte storage/intake with explicit source provenance and safe handling of untrusted page content.
+6. Connect diagnostic runs to validated evidence and opportunity scoring.
+7. Persist and export plans/reports with access-control and tenant-leakage tests.
+8. Add storage-backed rate limits, monitoring, backups and privacy/retention/export/deletion workflows.
+9. Complete accessibility, security and browser journey reviews before any production release.
