@@ -108,3 +108,18 @@ test('public document metadata contains no local-environment release marker', as
   await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', /River Ways/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://riverwayse.com/');
 });
+
+test('platform business profile concept validates input and states its limits', async ({ page }) => {
+  await page.goto('/#platform-preview');
+  await expect(page.getByRole('heading', { name: /Start with the business/ })).toBeVisible();
+  await page.getByRole('button', { name: /Review business context/ }).click();
+  await expect(page.getByRole('alert')).toContainText('Add your business name, offer and audience');
+  await page.getByLabel('Business name').fill('Northstar Foods');
+  await page.getByLabel('What do you sell?').fill('Fresh food delivery');
+  await page.getByLabel('Who do you serve?').fill('Busy professionals');
+  await page.getByRole('button', { name: /Review business context/ }).click();
+  await expect(page.getByRole('status')).toContainText('PROFILE DETAILS CHECKED');
+  await expect(page.getByRole('status')).toContainText('connect evidence before producing findings');
+  await expect(page.getByText(/does not save data, crawl websites, connect analytics/)).toBeVisible();
+});
+
