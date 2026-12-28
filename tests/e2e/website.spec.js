@@ -88,3 +88,15 @@ test('reduced-motion preference disables decorative movement', async ({ page }) 
   const motion = await page.locator('.ticker-track').evaluate((element) => getComputedStyle(element).animationName);
   expect(motion).toBe('none');
 });
+
+
+test('mobile navigation closes with Escape and returns focus to its toggle', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/');
+  const toggle = page.getByRole('button', { name: 'Open navigation' });
+  await toggle.click();
+  await expect(page.getByRole('button', { name: 'Close navigation' })).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('button', { name: 'Open navigation' })).toHaveAttribute('aria-expanded', 'false');
+  await expect(toggle).toBeFocused();
+});
