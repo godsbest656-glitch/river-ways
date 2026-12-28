@@ -25,7 +25,7 @@ test("creates a dated draft plan ordered by priority", () => {
 test("rejects invalid horizons, duplicate ranks and malformed dates", () => {
   assert.throws(() => createGrowthPlan({ opportunities, startDate: "2027-01-01", horizonDays: 3 }), /horizonDays/);
   assert.throws(() => createGrowthPlan({ opportunities: [...opportunities, { ...opportunities[0], rank: 2 }], startDate: "2027-01-01" }), /unique/);
-  assert.throws(() => createGrowthPlan({ opportunities, startDate: "not-a-date" }), /startDate/);
+  assert.throws(() => createGrowthPlan({ opportunities, startDate: "not-a-date" }), /startDate/);\n  assert.throws(() => createGrowthPlan({ opportunities, startDate: "2027-02-30" }), /startDate/);
 });
 
 test("edits a task without dropping its approval gate", () => {
