@@ -436,6 +436,17 @@ h3 { letter-spacing: -.035em; }
   --rw-glass-blur: 22px;
   --rw-display-font: 'Raleway', 'Manrope', sans-serif;
   --rw-body-font: 'Manrope', Inter, ui-sans-serif, system-ui, sans-serif;
+  /* Legacy component aliases resolve to the shared River Ways tokens. */
+  --ink: var(--rw-ink);
+  --deep: var(--rw-deep);
+  --deep-2: #092f49;
+  --blue: var(--rw-current);
+  --blue-2: var(--rw-ocean);
+  --sky: var(--rw-sky);
+  --ice: #e8f7fb;
+  --paper: var(--rw-paper);
+  --panel: #eaf5f8;
+  --line: rgba(16, 43, 60, .14);
   font-family: var(--rw-body-font);
 }
 body, button, input, textarea, select { font-family: var(--rw-body-font); }
